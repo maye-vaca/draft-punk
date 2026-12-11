@@ -1,0 +1,19 @@
+{
+  "browser": "Edg/158.0.4370.33",
+  "checks": [
+    "direct-parent-only staging; no implicit initial Apply",
+    "staging inputs and returned status cannot mutate internal review state",
+    "programmatic Apply refused; real control retains page/zoom/pan",
+    "authoritative SVG and rendered baseline remain bound to pending review",
+    "stale/source/contract/parent/brief/image/mask/page-geometry packet rejection",
+    "Apply deferred during drawing pointer interaction",
+    "persistence failure does not accept or discard pending review",
+    "unresolved notes and deliverable follow pending/current revision through Apply, rollback and reload",
+    "reload retains offline selection and view; older embedded packet cannot roll back",
+    "all four datum/endpoint choices are pictured with unique matching A/B/C/D labels",
+    "long four-option headings fit and align drawings at desktop and narrow widths",
+    "offline review/workspace made no page HTTP(S) requests"
+  ],
+  "fixture": "Synthetic only; CDP trusted input is test automation, not real user approval",
+  "status": "passed"
+}

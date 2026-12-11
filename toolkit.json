@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "name": "draft-punk",
+  "display_name": "Draft-punk",
+  "version": "0.1.0-alpha.9",
+  "status": "experimental-prerelease",
+  "description": "Constraint-driven architectural drawing edits with sourced requirements, client intent and checked revisions.",
+  "python": ">=3.10",
+  "skills": ["architectural-detailing", "drawing-revision"],
+  "hosts": {
+    "copilot": {
+      "profile_template": "adapters/copilot/draft-punk.agent.md",
+      "profile_destination": ".github/agents/draft-punk.agent.md",
+      "skills_destination": ".github/skills",
+      "qualification": "Project-local packaging tested; fresh branded native-agent acceptance pending"
+    }
+  },
+  "dependencies": {
+    "requirements": "requirements.txt",
+    "automatic_installation": false
+  },
+  "review": {
+    "scope": "Offline review selection only",
+    "human_apply_required": true,
+    "professional_approval": false
+  }
+}

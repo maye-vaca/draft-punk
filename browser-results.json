@@ -1,0 +1,23 @@
+{
+  "browser": "Edg/158.0.4370.33",
+  "checks": [
+    "direct-parent-only staging; no implicit initial Apply",
+    "staging inputs and returned status cannot mutate internal review state",
+    "programmatic Apply refused; real control retains page/zoom/pan",
+    "stale/source/contract/parent/brief/image/mask/page-geometry packet rejection",
+    "Apply deferred during drawing pointer interaction",
+    "persistence failure does not accept or discard pending review",
+    "unresolved notes and deliverable follow pending/current revision through Apply, rollback and reload",
+    "reload retains offline selection and view; older embedded packet cannot roll back",
+    "all four datum/endpoint choices are pictured with unique matching A/B/C/D labels",
+    "long four-option headings fit and align drawings at desktop and narrow widths",
+    "workspace pointer anchors preserve lower-left paper frame at 25/100/400% zoom",
+    "selectable PDF excerpts retain CropBox anchors as unverified evidence without confirming facts; empty crops retain manual path",
+    "workspace evidence is inert text; corrected facts require confirmation; answered issues require resolution evidence",
+    "workspace exports real response bundle, makes no Apply API, and fits desktop/narrow layout",
+    "three-way reviewer conflict shows all versions, requires choice, and downloads decisions without Apply",
+    "offline review/workspace made no page HTTP(S) requests"
+  ],
+  "fixture": "Synthetic only; CDP trusted input is test automation, not real user approval",
+  "status": "passed"
+}

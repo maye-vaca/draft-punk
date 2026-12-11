@@ -1,0 +1,130 @@
+{
+  "architecture": "ARM64",
+  "browser_review": {
+    "browser": "Edg/158.0.4370.33",
+    "checks": [
+      "direct-parent-only staging; no implicit initial Apply",
+      "staging inputs and returned status cannot mutate internal review state",
+      "programmatic Apply refused; real control retains page/zoom/pan",
+      "stale/source/contract/parent/brief/image/mask/page-geometry packet rejection",
+      "Apply deferred during drawing pointer interaction",
+      "persistence failure does not accept or discard pending review",
+      "unresolved notes and deliverable follow pending/current revision through Apply, rollback and reload",
+      "reload retains offline selection and view; older embedded packet cannot roll back",
+      "all four datum/endpoint choices are pictured with unique matching A/B/C/D labels",
+      "long four-option headings fit and align drawings at desktop and narrow widths",
+      "workspace pointer anchors preserve lower-left paper frame at 25/100/400% zoom",
+      "selectable PDF excerpts retain CropBox anchors as unverified evidence without confirming facts; empty crops retain manual path",
+      "workspace evidence is inert text; corrected facts require confirmation; answered issues require resolution evidence",
+      "workspace exports real response bundle, makes no Apply API, and fits desktop/narrow layout",
+      "three-way reviewer conflict shows all versions, requires choice, and downloads decisions without Apply",
+      "offline review/workspace made no page HTTP(S) requests"
+    ],
+    "fixture": "Synthetic only; CDP trusted input is test automation, not real user approval",
+    "status": "passed"
+  },
+  "cli_intake_init_revise_verify": "verified-pending-review",
+  "copied_project_regeneration": "verified-pending-review",
+  "environment": {
+    "dependencies": {
+      "Pillow": "12.3.0",
+      "pypdf": "6.21.2",
+      "pypdfium2": "5.14.0",
+      "reportlab": "5.1.0"
+    },
+    "runtime_sha256": {
+      "archkit/__init__.py": "98d6f55d8aeb06b9b2360eb840cb120d8c258bafc30cf9e5b414ecd6963dfa8d",
+      "archkit/coordination.py": "03b359e8d7ee264e26c2bb8536c19421a8472506ba16c784878710e4149701e9",
+      "archkit/pdf_evidence.py": "05ab630bbff20213c207ad5488e0670ba96325c06a6a018f3e284bb8a8909e99",
+      "archkit/pdf_revision.py": "2dc981081f13c870b6a95971162606710d98247e081d0890724e04ac415878ef",
+      "archkit/requirements.py": "2778eff474389b1274598acbf2b9f7fe4946ca4031da6e3c0b971bb849a3692a",
+      "archkit/review2d.html": "e33e3f356315f6193dfe1f5291e16fab6a9cb27b25a7c85ae3d512c4d8748461",
+      "archkit/review2d.py": "77f1ebd3450503aff065d21a6f65412de3c8f39966bdcb392c81f3e38e547e55",
+      "archkit/shared/__init__.py": "eec9bcf905663682ae83f447d251c7a9e1eefc6811dc1244ac23feafbdd2dc40",
+      "archkit/shared/checkpoint.py": "89a2c33fc5bcc831245a8258934d08b237367e683e17dc6556b6a6c2b17f960c",
+      "archkit/shared/revision.py": "669caaae2f279bd07426aa6404c78286e433324ef2fe0f327ea847350dae4eff",
+      "archkit/svg_revision.py": "f4f9283d63608fdd76d7b6f93f8c4db41b886d05c7c37f1692850837d264fed6",
+      "archkit/workbench.html": "1db6c50a0a72a7bb403c1d04b2ffd49b514cfcdcccbd0f529f67765674c66b3f",
+      "archkit/workbench.py": "befc16b1b8e64674cd94193157157688417fbe03e9b3806c564c6c5730a19496",
+      "archkit/workspace_merge.html": "25499f96240bb0dbd4a3ab6017ca90109c8dd3258c23d11f9be0caae738d76be",
+      "archkit/workspace_merge.py": "bb07ed0cdb26ee804df92dd08af5da5ed3bb88d7298b6de47aea393b2371e225",
+      "drawing_revision.py": "69e931723e26389e1b144729814c51e7d15c41d749c88b37a4b634368950bcd5"
+    },
+    "verification": {
+      "dpi": 300,
+      "mask_border_px": 2,
+      "outside_mask_tolerance": 0,
+      "preview_dpi": 72,
+      "tile_px": 1024
+    },
+    "version": "0.1.0-alpha.9"
+  },
+  "example_pages": 2,
+  "full_size_synthetic_sheet": "44x34 inches, all pages tiled at 300 DPI",
+  "human_acceptance": {
+    "checklist": "HUMAN_ACCEPTANCE.md",
+    "gates": [
+      "fresh branded native use",
+      "human Stage/Apply and presentation",
+      "actual source-drawing preservation",
+      "architectural judgment",
+      "difficult constrained edit",
+      "workspace save and independent handoff",
+      "alternatives and changed conditions",
+      "independent response reconciliation",
+      "selectable text and manual fallback"
+    ],
+    "status": "pending"
+  },
+  "human_apply": "Offline browser button only; synthetic automated qualification is not user approval",
+  "installer": {
+    "dry_run_no_writes": true,
+    "installed_files_verified": 43,
+    "native_discovery_verified": false,
+    "pdf_runtime": "verified-pending-human-apply",
+    "reviewer_response": "merged",
+    "scope": "Temporary synthetic workspace only; not a user installation",
+    "selectable_pdf_evidence": "captured-and-imported-without-fact-confirmation",
+    "status": "passed",
+    "svg_runtime": "verified-pending-human-apply",
+    "workspace": "source-inspection-not-apply"
+  },
+  "live_user_drawings": "not modified; fixtures are synthetic",
+  "name": "draft-punk",
+  "native_agent_loading": "not exercised or installed",
+  "native_revit": "not implemented or qualified",
+  "platform": "Windows-11-10.0.28000-SP0",
+  "professional_acceptance": "not performed",
+  "python": "3.12.10",
+  "recorded_at": "2026-12-05T00:03:34.894849+00:00",
+  "regression_command": "python -m unittest discover -s tests -v",
+  "regression_exit_code": 0,
+  "regression_log": "test-results.txt",
+  "semantic_checks": "Declared PDF/SVG bindings and supplied numeric or recorded review requirements only; not independently verified code applicability",
+  "shared_module_origin_and_patch_verified": true,
+  "status": "experimental-prerelease-automation-qualified-human-acceptance-pending",
+  "svg": {
+    "browser_review": {
+      "browser": "Edg/158.0.4370.33",
+      "checks": [
+        "direct-parent-only staging; no implicit initial Apply",
+        "staging inputs and returned status cannot mutate internal review state",
+        "programmatic Apply refused; real control retains page/zoom/pan",
+        "authoritative SVG and rendered baseline remain bound to pending review",
+        "stale/source/contract/parent/brief/image/mask/page-geometry packet rejection",
+        "Apply deferred during drawing pointer interaction",
+        "persistence failure does not accept or discard pending review",
+        "unresolved notes and deliverable follow pending/current revision through Apply, rollback and reload",
+        "reload retains offline selection and view; older embedded packet cannot roll back",
+        "all four datum/endpoint choices are pictured with unique matching A/B/C/D labels",
+        "long four-option headings fit and align drawings at desktop and narrow widths",
+        "offline review/workspace made no page HTTP(S) requests"
+      ],
+      "fixture": "Synthetic only; CDP trusted input is test automation, not real user approval",
+      "status": "passed"
+    },
+    "copied_project_regeneration": "verified-pending-human-apply",
+    "scope": "One-sheet bounded NTS SVG subset only; not arbitrary SVG/HTML"
+  },
+  "version": "0.1.0-alpha.9"
+}

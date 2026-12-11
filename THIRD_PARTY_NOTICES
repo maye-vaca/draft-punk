@@ -1,0 +1,20 @@
+Shared revision.py and checkpoint.py derive from Mechanical Design Toolkit
+0.1.0-alpha.5, with scoped deterministic-history and four-option-rendering fixes.
+Its MIT notice is retained in LICENSE and in the shared runtime directory.
+SHARED_SOURCE.json identifies original/bundled hashes; shared-foundation.patch
+records the exact qualified changes. The upstream release remains untouched.
+
+The project-local installer derives its verified inventory, path checks and
+exclusive-write approach from Solid-sidekick / Mechanical Design Toolkit
+0.1.0-alpha.8 (MIT), with the original copyright/license retained in LICENSE.
+Draft-punk's adapted installer supports only its two skills and Copilot profile.
+
+External runtime dependencies are not vendored:
+- pypdf: BSD-3-Clause
+- pypdfium2: Apache-2.0/BSD-3-Clause; PDFium and its third-party notices also apply
+- ReportLab: BSD-style license
+- Pillow: MIT-CMU
+
+Review the installed distributions' full licenses/notices before redistribution.
+This summary is not a substitute for their legal terms. No proprietary font,
+SketchUp/Revit application, SDK binary, model or user drawing is bundled.

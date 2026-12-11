@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Draft-punk | Constraint-driven editing workspace</title>
+<style>
+body{margin:0;background:#101923;color:#edf3f7;font:15px system-ui}
+header,aside{padding:16px}h1{font-size:23px}h2{font-size:18px}
+header{overflow-wrap:anywhere}.layout>section,.layout>aside{min-width:0}
+button,input,select,textarea{font:inherit;padding:6px;max-width:100%;box-sizing:border-box}
+button{cursor:pointer}label{display:block;margin:8px 0}textarea{width:100%;min-height:55px}
+.layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(320px,2fr)}
+.viewport{overflow:auto;height:73vh;background:#53616c;margin:12px;position:relative}
+#sheet{position:relative;touch-action:none}#drawing{display:block;max-width:none;user-select:none}
+#overlay{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;border:2px solid #ffd080;background:#ffd08020;box-sizing:border-box}
+#selection{border:2px dashed #7ee787;position:absolute;pointer-events:none;box-sizing:border-box}
+.panel{background:#203343;margin:8px 0;padding:12px;border:1px solid #718593}
+.warning,#message{color:#ffd080;white-space:pre-wrap}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap}.item{padding:8px;border-bottom:1px solid #718593;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:bold}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.options svg{background:white;width:100%;height:auto}.option{min-width:0;overflow-wrap:anywhere}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.viewport{height:55vh}}
+</style>
+<header>
+<h1>Draft-punk | Constraint-driven editing</h1>
+<p class="warning">Source inspection and editing preparation, NOT a checked review or Apply surface.
+PDF markup cannot replace original geometry or conflicting original notes. NOT FOR CONSTRUCTION.</p>
+<p id="identity"></p><p id="save-state" role="status">Project snapshot loaded. No unsaved changes.</p>
+<div class="row"><button id="export">Download workspace edits</button>
+<label>Load edits/responses <input id="import" type="file" accept=".json,application/json"></label></div>
+<p id="message" role="status"></p>
+<details><summary>Save and resume</summary>
+<p>Changes here are memory-only. Download starts an export; it does not prove a saved file or update the project.
+Import the downloaded bundle with the copied runtime, then generate a fresh workspace page.
+Keep conflicting response bundles for explicit reconciliation. No changes are sent over a network.</p>
+<pre>python .\runtime\drawing_revision.py workspace import . --input &lt;downloaded-bundle.json&gt;
+python .\runtime\drawing_revision.py workspace render . --output &lt;new-workspace-page.html&gt;</pre>
+<p>If a colleague replied to an earlier workspace snapshot of the same drawing,
+prepare a three-way reconciliation instead of replacing current work:</p>
+<pre>python .\runtime\drawing_revision.py workspace reconcile . --input &lt;response.json&gt; --output &lt;merge-preview.json&gt; --review-output &lt;merge-review.html&gt;</pre>
+<p>Review every conflicting record in that page, download the decisions and run
+its commit command. Different drawing revisions still require manual re-anchoring.</p>
+</details>
+</header>
+<main class="layout"><section>
+<div class="row">
+<label>Page <select id="page" aria-label="Page"></select></label>
+<label>Zoom % <input id="zoom" type="number" value="100" min="25" max="400" step="25"></label>
+</div>
+<p>Drag a rectangle to anchor evidence, an issue or an explicit PDF change scope.
+Alternatively enter paper coordinates below. Drawing coordinates are not model dimensions.</p>
+<div class="viewport" id="viewport"><div id="sheet"><img id="drawing" draggable="false" alt="Current source or checked candidate sheet">
+<div id="overlay"></div><div id="selection" hidden></div></div></div>
+<div class="panel"><h2>Anchor / change scope</h2>
+<label>Rectangle [x0,y0,x1,y1] in paper points <input id="rect" value="" placeholder="20,20,120,80"></label>
+<p id="frame"></p>
+<label>PDF view ID <select id="scope-view"></select></label>
+<button id="scope">Set allowed scope (replaces draft region)</button>
+<button id="protect">Add protected rectangle to this scope</button>
+<p class="warning">Allowed regions are explicit permissions for this proposal, not proof that every intended change is safe.</p>
+<div id="scopes"></div>
+</div>
+<div class="panel"><h2>Pictured alternatives</h2><div id="studies"></div>
+<p>Two/four-option studies are created by the existing checkpoint renderer and imported through the CLI.
+Every option must be pictured and bound to this exact workspace context before promotion.</p></div>
+</section><aside>
+<div class="panel"><h2>Evidence and proposed facts</h2>
+<details><summary>Inspect selectable PDF text</summary>
+<p>Text belongs to the displayed editing base (original and, on candidates, generated notes).
+It is unverified evidence, not a measured dimension or confirmed fact. Invisible or incorrect PDF text
+layers are possible. Compare the excerpt and its location with the visible drawing.</p>
+<p id="text-status"></p>
+<button id="inspect-text">Find text fully inside anchor rectangle</button>
+<div id="text-results"></div>
+<p>No OCR is run. For raster sheets, clipped text boxes or ambiguous content, use the manual excerpt form below.</p>
+</details>
+<label>Evidence ID <input id="evidence-id" placeholder="existing-condition"></label>
+<label>Exact observation / excerpt <textarea id="excerpt"></textarea></label>
+<label>Source / who supplied it <input id="evidence-source"></label>
+<button id="add-evidence">Add anchored evidence</button><div id="evidence"></div>
+<label>Fact <select id="fact"></select></label>
+<div class="row"><label>Value <input id="value" type="number" step="any"></label>
+<label>Unit <input id="unit"></label></div>
+<label>Fact source <input id="fact-source"></label>
+<button id="propose-fact">Record proposed fact with selected evidence</button>
+<div id="facts"></div>
+</div>
+<div class="panel"><h2>Questions and unresolved work</h2>
+<label>Issue ID <input id="issue-id" placeholder="confirm-datum"></label>
+<label>Question <textarea id="question"></textarea></label>
+<label><input id="blocking" type="checkbox"> Blocks this drawing edit</label>
+<button id="add-issue">Add anchored issue</button>
+<label>Filter <select id="filter"><option>all</option><option>open</option><option>answered</option>
+<option>resolved</option><option>needs_recheck</option><option>blocking</option></select></label>
+<div id="issues"></div></div>
+<div class="panel"><h2>Code and client requirement matrix</h2>
+<p class="warning">Sources and applicability are supplied declarations. A numerical pass is not overall code compliance.
+Code requirements cannot be traded against client preferences.</p>
+<label>ID <input id="req-id"></label><label>Description <input id="req-description"></label>
+<label>Kind <select id="req-kind"><option>client</option><option>code</option><option>existing</option><option>manufacturer</option></select></label>
+<label><input id="req-mandatory" type="checkbox" checked> Mandatory</label>
+<label>Reference <input id="req-reference"></label>
+<div id="code-fields">
+<label>Jurisdiction <input id="req-jurisdiction"></label><label>Adopted edition <input id="req-edition"></label>
+<label>Amendments (state none if verified) <input id="req-amendments"></label>
+<label>Section <input id="req-section"></label><label>Accessed date <input id="req-accessed" type="date"></label></div>
+<label>Applicability <select id="req-applicability"><option>unknown</option><option>applicable</option><option>not_applicable</option></select></label>
+<label>Applicability evidence <input id="req-app-evidence"></label>
+<label>Checked fact <select id="req-fact"></select></label>
+<label>Comparison <select id="req-op"><option>&gt;=</option><option>&lt;=</option><option>&gt;</option><option>&lt;</option><option>==</option></select></label>
+<label>Threshold <input id="req-value" type="number" step="any"></label>
+<label>Unit <input id="req-unit"></label>
+<button id="add-requirement">Add declared numeric requirement</button><div id="requirements"></div>
+<p>Non-numeric interpretations use explicit sourced review records through the CLI bundle.
+They remain unknown unless tied to the exact brief-input hash.</p></div>
+<div class="panel"><h2>Prepare a coordinated edit</h2>
+<label>New revision ID <input id="revision-id" placeholder="markup-01"></label>
+<label>Requested change / client goal <textarea id="delta"></textarea></label>
+<button id="download-proposal">Download fact-edit proposal</button>
+<p>Confirm the fact above, declare every affected PDF view's scope, and save/import workspace edits first.
+The CLI checks requirements, blockers, permissions and dependencies before generation.</p>
+<pre id="commands"></pre><h3>Current sourced dimensions</h3><div id="dimensions"></div>
+<h3>Declared dependent views</h3><div id="dependencies"></div>
+<p class="warning">Original note semantics, undeclared relationships and engineering remain unchecked.</p></div>
+</aside></main>
+<script id="workspace-data" type="application/json">{"basis_sha256":"45a1c044490de4e05adbf76de97190194e78f282b6316e2aa605835a4ec5fff6","brief":{"coordinate_system":"PDF CropBox lower-left, X right/Y up; paper points","decisions":{},"deliverable":{"outputs":["PDF markup","Before/after review"],"sequence":["Inspect existing detail","Annotate selected offset"],"source":"Synthetic user requests markup only","status":"selected","target":"Additive coordination markup, not an issued sheet"},"dimensions":{"mounting_offset":{"source":"Synthetic user selects mounting face 1 inch beyond rib crest","status":"confirmed","unit":"mm","value":25.4}},"intent":"Annotate the fixture offset, preserving the existing wall and door head","name":"Synthetic exterior fixture study","revision":{"ancestors":[],"delta":"Immutable drawing reference","dependencies":{"mounting_offset":["plan","section","enlargement"]},"id":"baseline-01","open_decisions":["Structural support, electrical connection and weather sealing require professional review"],"parent_id":null,"preserve":[],"schema_version":1,"superseded_facts":[],"user_approval":null},"stage":"concept"},"bundle":{"base":{"brief_sha256":"ab48f1b30d0f6c9f32056775f1613c4545356ecdb5182fb3834ca3029bae123a","id":"baseline-01","parent_id":null,"schema_version":1},"expected_head_sha256":"bf9f68a55df83ceb3176e40199f67def269473b5ecac19de02abd1e950356cc2","kind":"draft-punk.workspace-edit","schema_version":1,"source_sha256":"56fda46f21ce548b035a1e7d069bb639117b16ce6a7d1f111129d9ae95c23f24","state":{"evidence":[{"anchor":{"frame":"crop-lower-left-pt","page":1,"rect_pt":[210,75,280,135]},"excerpt":"Synthetic client requests a 50 mm mounting offset","id":"client-measurement","method":"manual","source":"Synthetic fixture only; no actual code or site measurement"}],"facts":[{"disposition":"confirmed","evidence":["client-measurement"],"fact":{"source":"Synthetic client measurement","status":"confirmed","unit":"mm","value":50},"id":"mounting_offset"}],"issues":[],"requirements":[{"applicability":{"evidence":"Synthetic fixture scope","status":"applicable"},"check":{"fact":"mounting_offset","kind":"numeric","operator":"\u003e=","unit":"mm","value":40},"description":"Synthetic minimum offset","id":"minimum-offset","kind":"code","mandatory":true,"source":{"accessed":"2026-12-03","amendments":"No amendments in fixture","edition":"Fixture edition 1","jurisdiction":"Synthetic test jurisdiction","reference":"Synthetic requirement fixture; NOT real building code","section":"TEST-1"}},{"applicability":{"evidence":"Synthetic fixture scope","status":"applicable"},"check":{"fact":"mounting_offset","kind":"numeric","operator":"\u003c=","unit":"mm","value":50},"description":"Synthetic client maximum projection","id":"client-limit","kind":"client","mandatory":true,"source":{"reference":"Synthetic requirement fixture; NOT real building code"}}],"scopes":[{"allowed_rects_pt":[[150,15,350,80]],"id":"plan","page":1,"protected_rects_pt":[]},{"allowed_rects_pt":[[150,100,350,180]],"id":"section","page":1,"protected_rects_pt":[]},{"allowed_rects_pt":[[15,30,345,180]],"id":"enlargement","page":2,"protected_rects_pt":[]}],"studies":[{"basis_sha256":"45a1c044490de4e05adbf76de97190194e78f282b6316e2aa605835a4ec5fff6","checkpoint":{"bounds_mm":[[0,0],[100,100]],"fixed":["Same wall datum and orientation","Synthetic minimum 40 mm; client maximum 50 mm","No actual code or professional approval"],"options":[{"id":"A","labels":[{"at":[25,85],"text":"OFFSET 30 mm"}],"material":[[[10,10],[20,10],[20,80],[10,80]],[[50,30],[60,30],[60,65],[50,65]]],"title":"30 mm mounting offset","voids":[]},{"id":"B","labels":[{"at":[25,85],"text":"OFFSET 40 mm"}],"material":[[[10,10],[20,10],[20,80],[10,80]],[[60,30],[70,30],[70,65],[60,65]]],"title":"40 mm mounting offset","voids":[]},{"id":"C","labels":[{"at":[25,85],"text":"OFFSET 50 mm"}],"material":[[[10,10],[20,10],[20,80],[10,80]],[[70,30],[80,30],[80,65],[70,65]]],"title":"50 mm mounting offset","voids":[]},{"id":"D","labels":[{"at":[25,85],"text":"OFFSET 60 mm"}],"material":[[[10,10],[20,10],[20,80],[10,80]],[[80,30],[90,30],[90,65],[80,65]]],"title":"60 mm mounting offset","voids":[]}],"question":"Which offset respects synthetic clearance and client limits?","schema_version":1,"view":"Synthetic comparable section"},"id":"offset-options","proposals":{"A":{"delta":"Coordinate mounting offset in plan, section and enlargement","parent_id":"baseline-01","revision_id":"constraint-01","schema_version":1,"source_sha256":"56fda46f21ce548b035a1e7d069bb639117b16ce6a7d1f111129d9ae95c23f24","targets":[{"allowed_rects_pt":[[150,15,350,80]],"detail":"Synthetic plan","id":"plan","operations":[],"page":1,"protected_rects_pt":[],"reason":"Sourced mounting offset bound across declared dependent views"},{"allowed_rects_pt":[[150,100,350,180]],"detail":"Synthetic section","id":"section","operations":[],"page":1,"protected_rects_pt":[],"reason":"Sourced mounting offset bound across declared dependent views"},{"allowed_rects_pt":[[15,30,345,180]],"detail":"Synthetic enlargement","id":"enlargement","operations":[],"page":2,"protected_rects_pt":[],"reason":"Sourced mounting offset bound across declared dependent views"}],"updates":{"mounting_offset":{"source":"Synthetic user selects new offset","status":"confirmed","unit":"mm","value":30}}},"B":{"delta":"Coordinate mounting offset in plan, section and enlargement","parent_id":"baseline-01","revision_id":"constraint-01","schema_version":1,"source_sha256":"56fda46f21ce548b035a1e7d069bb639117b16ce6a7d1f111129d9ae95c23f24","targets":[{"allowed_rects_pt":[[150,15,350,80]],"detail":"Synthetic plan","id":"plan","operations":[],"page":1,"protected_rects_pt":[],"reason":"Sourced mounting offset bound across declared dependent views"},{"allowed_rects_pt":[[150,100,350,180]],"detail":"Synthetic section","id":"section","operations":[],"page":1,"protected_rects_pt":[],"reason":"Sourced mounting offset bound across declared dependent views"},{"allowed_rects_pt":[[15,30,345,180]],"detail":"Synthetic enlargement","id":"enlargement","operations":[],"page":2,"protected_rects_pt":[],"reason":"Sourced mounting offset bound across declared dependent views"}],"updates":{"mounting_offset":{"source":"Synthetic user selects new offset","status":"confirmed","unit":"mm","value":40}}},"C":{"delta":"Coordinate mounting offset in plan, section and enlargement","parent_id":"baseline-01","revision_id":"constraint-01","schema_version":1,"source_sha256":"56fda46f21ce548b035a1e7d069bb639117b16ce6a7d1f111129d9ae95c23f24","targets":[{"allowed_rects_pt":[[150,15,350,80]],"detail":"Synthetic plan","id":"plan","operations":[],"page":1,"protected_rects_pt":[],"reason":"Sourced mounting offset bound across declared dependent views"},{"allowed_rects_pt":[[150,100,350,180]],"detail":"Synthetic section","id":"section","operations":[],"page":1,"protected_rects_pt":[],"reason":"Sourced mounting offset bound across declared dependent views"},{"allowed_rects_pt":[[15,30,345,180]],"detail":"Synthetic enlargement","id":"enlargement","operations":[],"page":2,"protected_rects_pt":[],"reason":"Sourced mounting offset bound across declared dependent views"}],"updates":{"mounting_offset":{"source":"Synthetic user selects new offset","status":"confirmed","unit":"mm","value":50}}},"D":{"delta":"Coordinate mounting offset in plan, section and enlargement","parent_id":"baseline-01","revision_id":"constraint-01","schema_version":1,"source_sha256":"56fda46f21ce548b035a1e7d069bb639117b16ce6a7d1f111129d9ae95c23f24","targets":[{"allowed_rects_pt":[[150,15,350,80]],"detail":"Synthetic plan","id":"plan","operations":[],"page":1,"protected_rects_pt":[],"reason":"Sourced mounting offset bound across declared dependent views"},{"allowed_rects_pt":[[150,100,350,180]],"detail":"Synthetic section","id":"section","operations":[],"page":1,"protected_rects_pt":[],"reason":"Sourced mounting offset bound across declared dependent views"},{"allowed_rects_pt":[[15,30,345,180]],"detail":"Synthetic enlargement","id":"enlargement","operations":[],"page":2,"protected_rects_pt":[],"reason":"Sourced mounting offset bound across declared dependent views"}],"updates":{"mounting_offset":{"source":"Synthetic user selects new offset","status":"confirmed","unit":"mm","value":60}}}}}]}},"coordination":{"bindings":[{"at":[170,35],"fact":"mounting_offset","id":"plan-offset","template":"OFFSET: {value} {unit}","view":"plan"},{"at":[170,155],"fact":"mounting_offset","id":"section-offset","template":"OFFSET: {value} {unit}","view":"section"},{"at":[30,100],"fact":"mounting_offset","id":"enlargement-offset","template":"OFFSET: {value} {unit}","view":"enlargement"}],"schema_version":1,"source":"Synthetic declared coordination contract","views":{"enlargement":{"font":"Helvetica","page":2,"rect_pt":[15,30,345,180],"scale":{"denominator":"NTS","source":"Synthetic markup only"},"size_pt":9},"plan":{"font":"Helvetica","page":1,"rect_pt":[150,15,350,80],"scale":{"denominator":"NTS","source":"Synthetic markup only"},"size_pt":9},"section":{"font":"Helvetica","page":1,"rect_pt":[150,100,350,180],"scale":{"denominator":"NTS","source":"Synthetic markup only"},"size_pt":9}}},"head_sha256":"bf9f68a55df83ceb3176e40199f67def269473b5ecac19de02abd1e950356cc2","mode":"additive-markup-only","pages":[{"annotation_count":0,"content_kind":"vector","crop_box_pt":[-180.0,-120.0,180.0,120.0],"fonts":["/Helvetica"],"height_pt":240.0,"image_count":0,"media_box_pt":[-180.0,-120.0,180.0,120.0],"page":1,"png_base64":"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","rotation":0,"text_characters":52,"text_layer":{"items":[{"anchor":{"frame":"crop-lower-left-pt","page":1,"rect_pt":[22.71099853515625,199.9010009765625,122.15198516845703,206.552001953125]},"excerpt":"EXISTING WALL / KEEP"},{"anchor":{"frame":"crop-lower-left-pt","page":1,"rect_pt":[22.6929931640625,44.9010009765625,107.6349868774414,51.560997009277344]},"excerpt":"DOOR HEAD / KEEP"},{"anchor":{"frame":"crop-lower-left-pt","page":1,"rect_pt":[210.73800086975098,199.9010009765625,281.43299865722656,206.552001953125]},"excerpt":"FIXTURE STUDY"}],"message":"Unverified PDF text layer; may omit, duplicate or reorder visible text. Compare every excerpt with the drawing. No OCR or dimension inference.","omitted_boxes":0,"status":"available"},"user_unit":1.0,"width_pt":360.0},{"annotation_count":0,"content_kind":"vector","crop_box_pt":[-180.0,-120.0,180.0,120.0],"fonts":["/Helvetica"],"height_pt":240.0,"image_count":0,"media_box_pt":[-180.0,-120.0,180.0,120.0],"page":2,"png_base64":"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","rotation":0,"text_characters":29,"text_layer":{"items":[{"anchor":{"frame":"crop-lower-left-pt","page":2,"rect_pt":[25.789993286132812,209.88999938964844,195.59999084472656,217.27999877929688]},"excerpt":"UNRELATED DETAIL / UNCHANGED"}],"message":"Unverified PDF text layer; may omit, duplicate or reorder visible text. Compare every excerpt with the drawing. No OCR or dimension inference.","omitted_boxes":0,"status":"available"},"user_unit":1.0,"width_pt":360.0}],"review_basis_sha256":"ab48f1b30d0f6c9f32056775f1613c4545356ecdb5182fb3834ca3029bae123a"}</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("workspace-data").textContent);
+const el=id=>document.getElementById(id),copy=x=>structuredClone(x);
+let bundle=copy(data.bundle),dirty=false,page=1,zoom=100,start=null,textPage=null;
+const state=()=>bundle.state,svg=data.mode==="bounded-nts-svg";
+const notice=s=>{el("message").textContent=s;};
+const check=(condition,message)=>{if(!condition)throw Error(message);};
+const txt=id=>{const value=el(id).value.trim();check(value,"Complete "+id);return value;};
+const number=id=>{const raw=el(id).value;check(raw.trim()!=="","Complete "+id);
+ const value=Number(raw);check(Number.isFinite(value),"Invalid "+id);return value;};
+function changed(){dirty=true;el("save-state").textContent="UNSAVED workspace edits: download and import to persist.";
+ paintLists();}
+function run(action){return()=>{try{action();}catch(error){notice(error.message);}};}
+function add(list,item){check(/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(item.id),"Invalid ID");
+ check(!state()[list].some(x=>x.id===item.id),"ID already exists");state()[list].push(item);changed();}
+function download(value,name){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:"application/json"}));
+ const link=document.createElement("a");link.href=url;link.download=name;link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function anchor(){
+ const rect=txt("rect").split(",").map(s=>Number(s.trim())),p=data.pages[page-1];
+ check(rect.length===4&&rect.every(Number.isFinite)&&rect[0]>=0&&rect[1]>=0&&
+ rect[0]<rect[2]&&rect[1]<rect[3]&&rect[2]<=p.width_pt&&rect[3]<=p.height_pt,
+ "Rectangle must fit current sheet");
+ return {page,rect_pt:rect,frame:svg?"svg-top-left-pt":"crop-lower-left-pt"};
+}
+function node(tag,text){const value=document.createElement(tag);if(text!==undefined)value.textContent=text;return value;}
+function list(id,items,render){el(id).replaceChildren(...items.map(render));}
+function item(text){const value=node("div",text);value.className="item";return value;}
+function jump(a){page=a.page;el("rect").value=a.rect_pt.join(",");paint();}
+function mark(a,label){
+ if(a.page!==page)return;
+ const p=data.pages[page-1],r=a.rect_pt,box=node("div");box.className="pin";box.title=label;
+ Object.assign(box.style,{left:r[0]*zoom/100+"px",top:(svg?r[1]:p.height_pt-r[3])*zoom/100+"px",
+ width:(r[2]-r[0])*zoom/100+"px",height:(r[3]-r[1])*zoom/100+"px"});
+ el("overlay").append(box);
+}
+function paint(){
+ const p=data.pages[page-1];el("page").value=String(page);
+ const layer=p.text_layer;
+ el("text-status").textContent=layer.status+": "+layer.message+
+ " Omitted out-of-sheet/degenerate text boxes: "+layer.omitted_boxes+".";
+ el("inspect-text").disabled=layer.status!=="available";
+ if(textPage!==page){el("text-results").replaceChildren();textPage=page;}
+ el("drawing").src="data:image/png;base64,"+p.png_base64;
+ el("drawing").style.width=p.width_pt*zoom/100+"px";
+ el("sheet").style.width=p.width_pt*zoom/100+"px";
+ el("sheet").style.height=p.height_pt*zoom/100+"px";
+ el("frame").textContent=svg?"SVG top-left paper points; NTS, not model dimensions.":
+ "CropBox-relative lower-left paper points; original sheet geometry unchanged.";
+ el("overlay").replaceChildren();
+ for(const issue of state().issues)mark(issue.anchor,issue.id+": "+issue.status);
+ for(const evidence of state().evidence)mark(evidence.anchor,evidence.id);
+}
+function paintLists(){
+ list("evidence",state().evidence,e=>{
+ const box=item(e.id+" / "+e.method+": "+e.excerpt+" ["+e.source+"]"),button=node("button","Locate");
+ button.onclick=()=>jump(e.anchor);box.append(button);return box;});
+ list("facts",state().facts,f=>{
+ const box=item(f.id+": "+f.fact.value+" "+f.fact.unit+" / "+f.disposition);
+ if(f.disposition==="proposed"){const button=node("button","Confirm sourced fact");
+ button.onclick=()=>{f.disposition="confirmed";f.fact.status="confirmed";changed();};box.append(button);}
+ return box;});
+ const filter=el("filter").value;
+ list("issues",state().issues.filter(i=>filter==="all"||(filter==="blocking"?i.blocking:i.status===filter)),i=>{
+ const box=item(i.id+" / "+i.status+(i.blocking?" / BLOCKING":"")+": "+i.question);
+ const locate=node("button","Locate");locate.onclick=()=>jump(i.anchor);box.append(locate);
+ const response=node("textarea");response.value=i.response;response.setAttribute("aria-label","Response "+i.id);box.append(response);
+ const answer=node("button","Record answer");answer.onclick=run(()=>{
+ check(response.value.trim(),"Supply an answer");i.response=response.value;i.status="answered";changed();});box.append(answer);
+ const resolution=node("input");resolution.value=i.resolution;resolution.placeholder="Resolution evidence / reviewer source";
+ resolution.setAttribute("aria-label","Resolution "+i.id);box.append(resolution);
+ const resolve=node("button","Resolve");resolve.onclick=run(()=>{
+ check(response.value.trim()&&resolution.value.trim(),"Answer and resolution evidence required");
+ i.response=response.value;i.resolution=resolution.value;i.status="resolved";changed();});box.append(resolve);
+ const reopen=node("button","Reopen");reopen.onclick=()=>{i.status="open";changed();};box.append(reopen);return box;});
+ list("requirements",state().requirements,r=>item(r.id+" / "+(r.mandatory?"mandatory":"preference")+
+ " / applicability "+r.applicability.status+": "+r.description+" ["+r.source.reference+"]"));
+ list("scopes",state().scopes,s=>item(s.id+" / page "+s.page+": allowed "+
+ JSON.stringify(s.allowed_rects_pt)+" protected "+JSON.stringify(s.protected_rects_pt)));
+ el("studies").replaceChildren();
+ for(const study of state().studies){
+ const panel=node("section");panel.append(node("h3",study.id+": "+study.checkpoint.question));
+ const options=node("div");options.className="options";
+ for(const option of study.checkpoint.options){
+ const box=node("div");box.className="option";box.append(node("h4",option.id+": "+option.title));
+ const ns="http://www.w3.org/2000/svg",image=document.createElementNS(ns,"svg");
+ const [low,high]=study.checkpoint.bounds_mm;
+ image.setAttribute("viewBox",`${low[0]} ${-high[1]} ${high[0]-low[0]} ${high[1]-low[1]}`);
+ for(const kind of ["material","voids"])for(const points of option[kind]){
+ const polygon=document.createElementNS(ns,"polygon");polygon.setAttribute("points",points.map(([x,y])=>`${x},${-y}`).join(" "));
+ polygon.setAttribute("fill",kind==="material"?"#cbd9e5":"white");polygon.setAttribute("stroke","#222");image.append(polygon);}
+ for(const label of option.labels){const text=document.createElementNS(ns,"text");
+ text.setAttribute("x",label.at[0]);text.setAttribute("y",-label.at[1]);
+ text.setAttribute("font-size",Math.max(high[0]-low[0],high[1]-low[1])/45);
+ text.textContent=label.text;image.append(text);}
+ box.append(image);const choose=node("button","Prepare "+option.id);
+ choose.onclick=run(()=>{check(!dirty,"Save/import edits and reopen a fresh page before choosing");
+ check(study.basis_sha256===data.basis_sha256,"Stale alternatives; refresh study");
+ notice("Preview and promote through the copied runtime. Selection is not Apply.");
+ el("commands").textContent=`python .\\runtime\\drawing_revision.py workspace preview . --study ${study.id} --option ${option.id}\n`+
+ `python .\\runtime\\drawing_revision.py workspace promote . --study ${study.id} --option ${option.id} --expected-head ${data.head_sha256}`;
+ });box.append(choose);options.append(box);}
+ panel.append(options);el("studies").append(panel);}
+ paint();
+}
+el("add-evidence").onclick=run(()=>add("evidence",{id:txt("evidence-id"),anchor:anchor(),
+ excerpt:txt("excerpt"),source:txt("evidence-source"),method:"manual"}));
+el("inspect-text").onclick=run(()=>{
+ const selected=anchor(),layer=data.pages[page-1].text_layer,r=selected.rect_pt;
+ const matches=layer.items.filter(item=>{
+ const b=item.anchor.rect_pt;return r[0]<=b[0]&&r[1]<=b[1]&&b[2]<=r[2]&&b[3]<=r[3];});
+ el("text-results").replaceChildren();
+ if(!matches.length)el("text-results").append(node("p",
+ "No complete selectable text boxes in this rectangle. Expand the anchor or transcribe manually; absence of extraction does not mean absence of a note."));
+ for(const candidate of matches){
+ const box=item(candidate.excerpt),locate=node("button","Locate excerpt");
+ locate.onclick=()=>jump(candidate.anchor);box.append(locate);
+ const retain=node("button","Retain unverified excerpt as evidence");
+ retain.onclick=run(()=>{
+ let suffix=1;while(state().evidence.some(e=>e.id===`pdf-text-${page}-${suffix}`))suffix++;
+ const id=el("evidence-id").value.trim()||`pdf-text-${page}-${suffix}`;
+ const source="Unverified PDF text layer; editing base "+bundle.base.id+
+ "; original source SHA256 "+bundle.source_sha256;
+ add("evidence",{id,anchor:copy(candidate.anchor),excerpt:candidate.excerpt,source,method:"pdf-text"});
+ el("evidence-id").value=id;el("excerpt").value=candidate.excerpt;el("evidence-source").value=source;
+ jump(candidate.anchor);notice("Excerpt retained as UNSAVED evidence only. No fact was proposed or confirmed.");
+ });box.append(retain);el("text-results").append(box);}
+});
+el("propose-fact").onclick=run(()=>{
+ const evidence=txt("evidence-id");check(state().evidence.some(e=>e.id===evidence),"Add selected evidence first");
+ const proposal={id:txt("fact"),fact:{value:number("value"),unit:txt("unit"),status:"estimated",
+ source:txt("fact-source")},evidence:[evidence],disposition:"proposed"};
+ const existing=state().facts.findIndex(f=>f.id===proposal.id);
+ if(existing<0)add("facts",proposal);else{state().facts[existing]=proposal;changed();}});
+el("add-issue").onclick=run(()=>add("issues",{id:txt("issue-id"),anchor:anchor(),question:txt("question"),
+ status:"open",blocking:el("blocking").checked,response:"",resolution:"",dependencies:[txt("fact")]}));
+el("scope").onclick=run(()=>{
+ check(!svg,"SVG edit permissions are frozen in its contract");
+ const a=anchor(),id=txt("scope-view"),existing=state().scopes.find(s=>s.id===id);
+ check(data.coordination?.views[id]?.page===a.page,"Select the declared view's page first");
+ if(existing){existing.allowed_rects_pt=[a.rect_pt];changed();}
+ else add("scopes",{id,page:a.page,allowed_rects_pt:[a.rect_pt],protected_rects_pt:[]});});
+el("protect").onclick=run(()=>{
+ const scope=state().scopes.find(s=>s.id===txt("scope-view")),a=anchor();
+ check(scope&&scope.page===a.page,"Select a scope on this page first");
+ scope.protected_rects_pt.push(a.rect_pt);changed();});
+el("req-kind").onchange=()=>{
+ const code=el("req-kind").value==="code";el("code-fields").hidden=!code;
+ if(code)el("req-mandatory").checked=true;el("req-mandatory").disabled=code;};
+el("add-requirement").onclick=run(()=>{
+ const kind=txt("req-kind"),source={reference:txt("req-reference")};
+ if(kind==="code")for(const key of ["jurisdiction","edition","amendments","section","accessed"])source[key]=txt("req-"+key);
+ add("requirements",{id:txt("req-id"),kind,description:txt("req-description"),
+ mandatory:kind==="code"||el("req-mandatory").checked,source,
+ applicability:{status:txt("req-applicability"),evidence:txt("req-app-evidence")},
+ check:{kind:"numeric",fact:txt("req-fact"),unit:txt("req-unit"),operator:txt("req-op"),value:number("req-value")}});});
+el("export").onclick=()=>{
+ download(bundle,"draft-punk-workspace-edits.json");
+ el("save-state").textContent="Export requested; verify the downloaded file and import it into the project. Local edits remain uncommitted.";
+ notice("Export does not update project files. Use the save/resume commands above.");};
+el("import").onchange=async()=>{
+ const previous=bundle,wasDirty=dirty;
+ try{
+ const file=el("import").files[0];check(file&&file.size<=4000000,"Choose a bundle under 4 MB");
+ const incoming=JSON.parse(await file.text());
+ check(incoming.kind===bundle.kind&&incoming.schema_version===1&&incoming.source_sha256===bundle.source_sha256&&
+ JSON.stringify(incoming.base)===JSON.stringify(bundle.base)&&
+ incoming.expected_head_sha256===bundle.expected_head_sha256, "Wrong source or stale response; retain bundle for CLI reconciliation");
+ check(!dirty,"Export existing local edits before replacing them");
+ for(const key of ["evidence","facts","issues","requirements","scopes","studies"])check(Array.isArray(incoming.state[key]),"Invalid state");
+ bundle=incoming;changed();notice("Loaded as unsaved edits only. CLI import performs authoritative validation.");
+ }catch(error){bundle=previous;dirty=wasDirty;paintLists();
+ notice("Bundle rejected; existing edits retained: "+error.message);}finally{el("import").value="";}
+};
+el("download-proposal").onclick=run(()=>{
+ check(!dirty,"Save/import workspace edits and reopen a fresh page first");
+ const fact=txt("fact"),confirmed=state().facts.find(f=>f.id===fact&&f.disposition==="confirmed");
+ check(confirmed,"Record and confirm a sourced fact proposal first");
+ check(confirmed.fact.value===number("value")&&confirmed.fact.unit===txt("unit")&&
+ confirmed.fact.source===txt("fact-source"),"Record and confirm the current form values before downloading");
+ const delta=txt("delta"),revision=txt("revision-id");
+ check(/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(revision),"Invalid revision ID");
+ const names=new Set(!svg&&data.brief.revision.parent_id===null?Object.keys(data.coordination?.views??{}):
+ data.brief.revision.dependencies[fact]??[]);
+ check(names.size,"This fact has no declared editable views");
+ const targets=[...names].sort().map(id=>{
+ if(svg)return {id,detail:id,reason:delta,operations:[]};
+ const scope=state().scopes.find(s=>s.id===id);check(scope,"Declare explicit scope for "+id);
+ return {...copy(scope),detail:id,reason:delta,operations:[]};});
+ const proposal={schema_version:1,revision_id:revision,parent_id:bundle.base.id,
+ source_sha256:bundle.source_sha256,delta,updates:{[fact]:copy(confirmed.fact)},targets};
+ download(proposal,"drawing-edit-proposal.json");
+ el("commands").textContent="python .\\runtime\\drawing_revision.py workspace preview . --proposal <drawing-edit-proposal.json>\n"+
+ "python .\\runtime\\drawing_revision.py workspace promote . --proposal <drawing-edit-proposal.json> --expected-head "+data.head_sha256;
+});
+el("filter").onchange=paintLists;
+el("page").onchange=()=>{page=Number(el("page").value);paint();};
+el("zoom").onchange=run(()=>{const value=number("zoom");check(value>=25&&value<=400,"Zoom must be 25-400%");zoom=value;paint();});
+function position(event){
+ const r=el("sheet").getBoundingClientRect(),p=data.pages[page-1];
+ const x=Math.max(0,Math.min(p.width_pt,(event.clientX-r.left)*100/zoom));
+ const y=Math.max(0,Math.min(p.height_pt,(event.clientY-r.top)*100/zoom));
+ return [x,svg?y:p.height_pt-y];
+}
+el("sheet").onpointerdown=event=>{
+ if(event.button!==0)return;start=position(event);el("sheet").setPointerCapture(event.pointerId);event.preventDefault();};
+el("sheet").onpointermove=event=>{
+ if(!start)return;const end=position(event),r=[Math.min(start[0],end[0]),Math.min(start[1],end[1]),
+ Math.max(start[0],end[0]),Math.max(start[1],end[1])];
+ el("rect").value=r.map(n=>Number(n.toFixed(3))).join(",");
+ const box=el("selection"),p=data.pages[page-1];box.hidden=false;
+ Object.assign(box.style,{left:r[0]*zoom/100+"px",top:(svg?r[1]:p.height_pt-r[3])*zoom/100+"px",
+ width:(r[2]-r[0])*zoom/100+"px",height:(r[3]-r[1])*zoom/100+"px"});};
+el("sheet").onpointerup=()=>{start=null;};
+el("sheet").onpointercancel=()=>{start=null;};
+window.addEventListener("beforeunload",event=>{if(dirty){event.preventDefault();event.returnValue="";}});
+el("identity").textContent="Source "+bundle.source_sha256+" / editing base "+bundle.base.id+
+ " / head "+data.head_sha256;
+data.pages.forEach((p,index)=>{const option=node("option",String(index+1));option.value=String(index+1);el("page").append(option);});
+for(const name of Object.keys(data.brief.dimensions))for(const id of ["fact","req-fact"]){
+ const option=node("option",name);option.value=name;el(id).append(option);}
+for(const name of Object.keys(data.coordination?.views??{})){
+ const option=node("option",name);option.value=name;el("scope-view").append(option);}
+el("scope").disabled=svg;el("protect").disabled=svg;
+el("fact").onchange=()=>{
+ const f=state().facts.find(p=>p.id===el("fact").value)?.fact??data.brief.dimensions[el("fact").value];
+ el("value").value=String(f.value);el("unit").value=f.unit;el("fact-source").value=f.source;};
+el("fact").onchange();el("req-kind").onchange();
+el("req-fact").onchange=()=>{el("req-unit").value=data.brief.dimensions[el("req-fact").value].unit;};
+el("req-fact").onchange();
+for(const [name,fact] of Object.entries(data.brief.dimensions))
+ el("dimensions").append(item(`${name}: ${fact.value} ${fact.unit} / ${fact.status} / ${fact.source}`));
+for(const [name,views] of Object.entries(data.brief.revision.dependencies))
+ el("dependencies").append(item(name+" -> "+views.join(", ")));
+window.draftPunkWorkspace={getState:()=>copy({bundle,dirty,page,zoom})};
+paintLists();
+</script></html>

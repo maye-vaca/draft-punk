@@ -1,0 +1,12 @@
+{
+  "dry_run_no_writes": true,
+  "installed_files_verified": 43,
+  "native_discovery_verified": false,
+  "pdf_runtime": "verified-pending-human-apply",
+  "reviewer_response": "merged",
+  "scope": "Temporary synthetic workspace only; not a user installation",
+  "selectable_pdf_evidence": "captured-and-imported-without-fact-confirmation",
+  "status": "passed",
+  "svg_runtime": "verified-pending-human-apply",
+  "workspace": "source-inspection-not-apply"
+}

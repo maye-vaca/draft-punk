@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720pt" height="480pt" viewBox="0 0 720 480">
+<g id="sheet" fill="#000000" stroke="none" font-family="Helvetica" font-size="12">
+<text id="warning" x="20" y="25">SYNTHETIC CONCEPT / NTS / NOT FOR CONSTRUCTION</text>
+<text id="elevation-title" x="50" y="55">ELEVATION</text>
+<text id="section-title" x="390" y="55">SECTION</text>
+<g id="elev-strip" fill="none" stroke="#456789" stroke-width="10">
+<line id="elev-face" x1="80" y1="85" x2="270" y2="200" />
+<text id="elev-note" x="50" y="230" fill="#000000" stroke="none">FACE: 20 mm</text>
+</g>
+<g id="sec-strip" fill="none" stroke="#456789" stroke-width="10">
+<line id="sec-face" x1="440" y1="85" x2="440" y2="200" />
+<text id="sec-note" x="390" y="230" fill="#000000" stroke="none">FACE: 20 mm</text>
+</g>
+<g id="elev-rails" fill="#ccddee" stroke="#234567" stroke-width="1">
+<rect id="elev-upper" x="50" y="280" width="240" height="8" />
+<rect id="elev-lower" x="50" y="340" width="240" height="8" />
+<text id="elev-position" x="50" y="400" fill="#000000" stroke="none">POSITION: 560 mm</text>
+</g>
+<g id="sec-rails" fill="#ccddee" stroke="#234567" stroke-width="1">
+<rect id="sec-upper" x="430" y="280" width="20" height="8" />
+<rect id="sec-lower" x="430" y="340" width="20" height="8" />
+<text id="sec-position" x="390" y="400" fill="#000000" stroke="none">POSITION: 560 mm</text>
+</g>
+<text id="footer" x="20" y="455">Illustrative proportions only. Foundations and connections are not designed.</text>
+</g></svg>

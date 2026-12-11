@@ -1,0 +1,297 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Draft-punk | Drawing review</title>
+<style>
+body{margin:0;background:#101923;color:#edf3f7;font:15px system-ui}
+header{padding:16px}h1{font-size:23px;margin:0 0 10px}p{margin:8px 0}
+button,input,select{font:inherit;margin:4px;padding:7px}button:disabled{opacity:.5}
+#message{color:#ffd080;white-space:pre-wrap}aside{background:#263e51;padding:12px}
+.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
+section{min-width:0}
+.viewport{overflow:auto;height:64vh;background:#53616c;touch-action:pan-x pan-y;border:1px solid #718593}
+img{display:block;max-width:none;background:white}h2{font-size:17px}
+@media(max-width:850px){.views{grid-template-columns:1fr}}
+</style>
+<header><h1>Draft-punk | Drawing review</h1>
+<aside>NOT FOR CONSTRUCTION. Apply accepts this offline review revision only.
+It does not approve engineering, change source files, or commit a Revit transaction.
+Hashes identify content, not an authenticated user or trusted publisher.</aside>
+<p id="identity"></p><p id="deliverable"></p><p id="checks"></p><p id="notes"></p>
+<details><summary>Declared requirements and change navigator</summary>
+<p id="requirements"></p><div id="change-list"></div>
+<p>Changes below are declared targets, not automatic interpretation of original notes or overall code approval.</p></details>
+<label>Page <select id="page" aria-label="Page"></select></label>
+<label>Zoom <input id="zoom" aria-label="Zoom percent" type="number" min="25" max="400" step="25" value="100">%</label>
+<label>Stage checked revision <input id="load" type="file" accept=".json,application/json"></label>
+<button id="apply" disabled>Apply pending revision</button>
+<button id="receipt" disabled>Download offline review receipt</button>
+<p id="message" role="status">Validating embedded packet...</p>
+<p id="method">300-DPI tiled checks; 72-DPI display images. Fixed two-pixel mask border.
+Only declared generated annotation dependencies are checked; existing source notes still need review.</p>
+</header>
+<main class="views"><section><h2 id="active-label">Displayed reference</h2>
+<div class="viewport" id="active-view"><img id="active-image" alt="Displayed architectural reference"></div></section>
+<section><h2 id="pending-label">Pending revision</h2>
+<div class="viewport" id="pending-view"><img id="pending-image" alt="Pending architectural revision"></div></section></main>
+<script id="review-data" type="application/json">__PACKET__</script>
+<script>
+"use strict";
+// Same pending -> explicit Apply model as cadkit.review, adapted to paper pages,
+// not meshes. No agent-callable Apply function or live-file write interface.
+const el=id=>document.getElementById(id);
+const assert=(ok,text)=>{if(!ok)throw Error(text);};
+const stable=x=>JSON.stringify(order(x));
+function order(x){return Array.isArray(x)?x.map(order):x&&typeof x==="object"?
+ Object.fromEntries(Object.keys(x).sort().map(k=>[k,order(x[k])])):x;}
+const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),
+ v=>v.toString(16).padStart(2,"0")).join("");
+const textHash=s=>hash(new TextEncoder().encode(s));
+const sha=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
+let context=null,active=null,pending=null,activePacket=null,activeHash=null,reference=null;
+let view={page:1,zoom:100,x:0,y:0},receipt=null,key=null,interacting=new Set();
+let sequence=0,rendering=false,ready=false,activeChanges=[];
+const notice=s=>{el("message").textContent=s;};
+function same(a,b){return stable(a)===stable(b);}
+async function validateDescriptor(d){
+ assert(d&&d.snapshot&&d.snapshot.identity&&typeof d.brief_json==="string","Invalid page descriptor");
+ const s=d.snapshot,i=s.identity,b=s.brief;
+ assert(s.schema_version===1&&i.schema_version===1&&
+ typeof i.id==="string"&&/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(i.id)&&
+ sha(i.brief_sha256)&&b?.revision?.id===i.id&&b.revision.parent_id===i.parent_id,
+ "Invalid revision identity");
+ assert(Array.isArray(b.revision.ancestors)&&new Set(b.revision.ancestors).size===b.revision.ancestors.length&&
+ !b.revision.ancestors.includes(i.id)&&
+ (b.revision.ancestors.at(-1)??null)===i.parent_id,"Invalid revision lineage");
+ assert(await textHash(d.brief_json)===i.brief_sha256&&same(JSON.parse(d.brief_json),b),
+ "Brief identity hash mismatch");
+ assert(sha(d.pdf_sha256)&&Array.isArray(d.pages)&&d.pages.length>0,"Invalid page inventory");
+ for(let n=0;n<d.pages.length;n++){
+ const p=d.pages[n],box=v=>Array.isArray(v)&&v.length===4&&v.every(Number.isFinite)&&v[0]<v[2]&&v[1]<v[3];
+ assert(p.page===n+1&&box(p.crop_box_pt)&&box(p.media_box_pt)&&sha(p.image_sha256)&&
+ typeof p.png_base64==="string","Invalid page geometry or identity");
+ const raw=atob(p.png_base64),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
+ assert(await hash(bytes)===p.image_sha256,"Page image hash mismatch");
+ assert(bytes.slice(0,8).join(",")==="137,80,78,71,13,10,26,10","Page preview must be PNG");
+ const image=new Image();image.src="data:image/png;base64,"+p.png_base64;await image.decode();
+ assert(Array.isArray(p.preview_size_px)&&p.preview_size_px.length===2&&
+ p.preview_size_px.every(x=>Number.isInteger(x)&&x>0)&&
+ image.naturalWidth===p.preview_size_px[0]&&image.naturalHeight===p.preview_size_px[1]&&
+ Math.abs(image.naturalWidth-Math.ceil(p.crop_box_pt[2]-p.crop_box_pt[0]))<=1&&
+ Math.abs(image.naturalHeight-Math.ceil(p.crop_box_pt[3]-p.crop_box_pt[1]))<=1,"Preview scale changed");
+ }
+}
+async function decode(input){
+ const packet=structuredClone(input);
+ assert(packet?.schema_version===1&&typeof packet.payload==="string"&&sha(packet.sha256)&&
+ await textHash(packet.payload)===packet.sha256,"Review packet payload hash mismatch");
+ const data=JSON.parse(packet.payload),c=data.context;
+ assert(data.schema_version===1&&data.kind==="architecture.2d-review"&&
+ c&&sha(c.source_sha256)&&sha(c.coordination_sha256)&&c.environment&&
+ (data.parent_packet_sha256===null||sha(data.parent_packet_sha256)),"Wrong review packet type or context");
+ for(const d of [data.parent,data.candidate])await validateDescriptor(d);
+ const p=data.parent.snapshot.identity,n=data.candidate.snapshot.identity;
+ assert((c.source_format===undefined&&c.rendered_baseline_sha256===undefined)||(c.source_format==="bounded-nts-svg"&&
+ sha(c.rendered_baseline_sha256)),"Unsupported authoritative drawing source");
+ assert(data.parent_packet_sha256!==null||
+ (same(p,c.baseline_identity)&&data.parent.pdf_sha256===
+ (c.rendered_baseline_sha256??c.source_sha256)),"Invalid baseline source binding");
+ assert(n.parent_id===p.id&&n.id!==p.id,"Packet does not compare a direct parent");
+ assert(same(data.candidate.snapshot.brief.revision.ancestors,
+ [...data.parent.snapshot.brief.revision.ancestors,p.id]),"Packet ancestor identity differs");
+ assert(data.parent.pages.length===data.candidate.pages.length&&
+ data.parent.pages.every((page,index)=>["media_box_pt","crop_box_pt","preview_size_px"].every(
+ k=>same(page[k],data.candidate.pages[index][k]))),"Page geometry/scale changed");
+ const checks=data.checks;
+ assert(checks?.dpi===300&&checks.preview_dpi===72&&checks.mask_border_px===2&&
+ checks.physical_page_settings_preserved===true&&checks.requested_markup_visible===true&&
+ checks.pages?.length===data.candidate.pages.length&&checks.pages.every((p,i)=>
+ p.page===i+1&&p.outside_mask_changed_pixels===0&&Number.isInteger(p.changed_pixels)&&p.changed_pixels>=0),
+ "Packet preservation checks failed");
+ assert(checks.coordination?.status==="passed-declared-bindings",
+ "Staged review requires a checked view/dependency contract");
+ if(c.source_format==="bounded-nts-svg")assert(
+ checks.svg?.source_sha256===c.source_sha256&&sha(checks.svg.candidate_sha256)&&
+ checks.svg.protected_element_inventory==="unchanged","SVG source/preservation binding failed");
+ return {packet,data};
+}
+function admit(entry){
+ const d=entry.data;
+ assert(same(d.context,context),"Source, baseline, runtime or coordination contract changed");
+ assert(same(d.parent,active)&&d.parent_packet_sha256===activeHash,
+ "Stale/wrong parent: load a checked direct child of the displayed revision");
+ assert(d.candidate.snapshot.identity.id!==active.snapshot.identity.id,"Revision already displayed");
+}
+function save(){
+ try{sessionStorage.setItem(key,JSON.stringify({activePacket,pending:pending?.packet??null,view,receipt}));}
+ catch(error){notice("Review state was NOT persisted: "+error.message);throw error;}
+}
+function readView(){
+ const box=el("active-view");view.x=box.scrollLeft;view.y=box.scrollTop;
+}
+function updateButtons(){
+ el("apply").disabled=!ready||!pending||interacting.size>0||rendering;
+ el("receipt").disabled=!receipt;
+}
+function paint(){
+ rendering=true;updateButtons();
+ if(context.source_format==="bounded-nts-svg")el("method").textContent=
+ "Bounded NTS SVG source; PDF-derived previews. 300-DPI exact outside-mask checks, "+
+ "fixed two-pixel border; declared element/fact bindings only, not engineering or arbitrary SVG support.";
+ const pages=active.pages.length;
+ el("page").replaceChildren(...active.pages.map(p=>{
+ const option=document.createElement("option");option.value=p.page;option.textContent=p.page;return option;}));
+ view.page=Math.max(1,Math.min(pages,view.page));el("page").value=view.page;el("zoom").value=view.zoom;
+ const right=pending?.data.candidate??reference??active;
+ for(const [side,d] of [["active",active],["pending",right]]){
+ const p=d.pages[view.page-1],img=el(side+"-image");
+ img.src="data:image/png;base64,"+p.png_base64;
+ img.style.width=((p.crop_box_pt[2]-p.crop_box_pt[0])*view.zoom/100)+"px";
+ }
+ el("identity").textContent="Displayed: "+active.snapshot.identity.id+
+ (receipt?" / applied in this offline review session":" / reference only, not accepted");
+ el("active-label").textContent="Displayed: "+active.snapshot.identity.id;
+ el("pending-label").textContent=pending?"Pending: "+right.snapshot.identity.id:
+ "Prior reference: "+right.snapshot.identity.id;
+ const b=(pending?.data.candidate??active).snapshot.brief;
+ const requirementChecks=(pending?.data.candidate??active).requirement_checks;
+ el("requirements").textContent=requirementChecks?
+ requirementChecks.results.map(r=>r.id+": "+r.status+" ("+r.method+"): "+r.reason+
+ " / "+r.source.reference).join("; ")+" / "+requirementChecks.scope:
+ "No declared requirement checks. Preservation is not code compliance.";
+ el("change-list").replaceChildren(...(pending?.data.changes??activeChanges).map(change=>{
+ const button=document.createElement("button");
+ button.textContent=change.id+" / page "+change.page+": "+change.reason;
+ button.addEventListener("click",()=>{
+ view.page=change.page;
+ const rect=change.allowed_rects_pt[0],p=active.pages[view.page-1];
+ view.x=Math.max(0,rect[0]*view.zoom/100);
+ view.y=Math.max(0,(p.crop_box_pt[3]-p.crop_box_pt[1]-rect[3])*view.zoom/100);
+ paint();try{save();}catch{}});
+ return button;}));
+ el("deliverable").textContent="Next deliverable: "+b.deliverable.target;
+ el("notes").textContent="Unresolved: "+b.revision.open_decisions.join("; ");
+ el("checks").textContent=pending?"Pending checks: "+pending.data.checks.coordination.status:
+ "No pending revision. Applied offline is not professional approval.";
+ requestAnimationFrame(()=>{
+ for(const side of ["active","pending"]){
+ const box=el(side+"-view");box.scrollLeft=view.x;box.scrollTop=view.y;}
+ rendering=false;updateButtons();
+ });
+}
+async function stage(packet){
+ const request=++sequence,entry=await decode(packet);
+ assert(request===sequence,"A newer staging request superseded this one");
+ admit(entry);pending=entry;paint();save();
+ notice("Staged "+entry.data.candidate.snapshot.identity.id+
+ ". Displayed revision unchanged. Use Apply when ready.");
+ return {status:"pending",revision:structuredClone(entry.data.candidate.snapshot.identity)};
+}
+async function stageHandoff(input){
+ const result=structuredClone(input);
+ assert(result?.event==="architecture.2d_handoff"&&result.status==="verified-pending-human-apply"&&
+ sha(result.verification_report_sha256)&&typeof result.review_packet_json==="string"&&
+ await textHash(result.review_packet_json)===result.review_packet_sha256,
+ "Expected verified --include-packet handoff");
+ const packet=JSON.parse(result.review_packet_json),data=JSON.parse(packet.payload);
+ assert(same(data.candidate.snapshot.identity,result.revision)&&
+ data.context.source_sha256===result.source_sha256,"Handoff identity mismatch");
+ return stage(packet);
+}
+// Staging may be automated; applying may only enter through a real button event.
+window.archReview={
+ stage:async p=>{try{return await stage(p);}catch(e){notice("Incoming revision rejected: "+e.message);throw e;}},
+ stageHandoff:async p=>{try{return await stageHandoff(p);}catch(e){notice("Incoming handoff rejected: "+e.message);throw e;}},
+ getState:()=>structuredClone({ready,revision:active?.snapshot.identity,pending:pending?.data.candidate.snapshot.identity,
+ view:{...view},interacting:[...interacting],receipt:receipt?{...receipt}:null})
+};
+el("apply").addEventListener("click",event=>{
+ if(!event.isTrusted){notice("Apply requires a human-operated browser control.");return;}
+ if(!ready||!pending||rendering||interacting.size){notice("Apply deferred while review interaction is active.");return;}
+ const previous={active,activeHash,activePacket,pending,reference,receipt,activeChanges};
+ try{
+ admit(pending);readView();
+ const entry=pending;reference=active;active=entry.data.candidate;activeHash=entry.packet.sha256;
+ activePacket=entry.packet;pending=null;
+ activeChanges=entry.data.changes??[];
+ receipt={schema_version:1,kind:"architecture.offline-review-apply",source_sha256:context.source_sha256,
+ revision:active.snapshot.identity,packet_sha256:activeHash,applied_at:new Date().toISOString(),
+ view:{...view},scope:"Offline review selection only; no source/native write or professional approval",
+ identity_assurance:"Browser button event, not authenticated user identity"};
+ save();paint();notice("Applied "+active.snapshot.identity.id+" to this offline review; page, zoom and pan retained.");
+ }catch(error){
+ ({active,activeHash,activePacket,pending,reference,receipt,activeChanges}=previous);
+ paint();notice("Apply was NOT committed to this review: "+error.message);
+ }
+});
+el("receipt").addEventListener("click",event=>{
+ if(!event.isTrusted||!receipt)return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:"application/json"}));
+ const link=document.createElement("a");link.href=url;link.download="offline-review-receipt.json";link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+el("load").addEventListener("change",async()=>{
+ try{const data=JSON.parse(await el("load").files[0].text());
+ await (data.event?window.archReview.stageHandoff(data):window.archReview.stage(data));}
+ catch(error){notice("Review load rejected: "+error.message);}
+ finally{el("load").value="";}
+});
+el("page").addEventListener("change",()=>{view.page=Number(el("page").value);view.x=0;view.y=0;paint();
+ try{save();}catch{}});
+el("zoom").addEventListener("change",()=>{
+ const zoom=Number(el("zoom").value);
+ if(!Number.isFinite(zoom)||zoom<25||zoom>400){el("zoom").value=view.zoom;notice("Zoom must be 25-400%.");return;}
+ const ratio=zoom/view.zoom;readView();view.zoom=zoom;view.x*=ratio;view.y*=ratio;
+ paint();try{save();}catch{}
+});
+for(const side of ["active","pending"]){
+ const box=el(side+"-view");
+ box.addEventListener("scroll",()=>{
+ if(rendering)return;
+ view.x=box.scrollLeft;view.y=box.scrollTop;
+ const other=el((side==="active"?"pending":"active")+"-view");
+ if(other.scrollLeft!==view.x)other.scrollLeft=view.x;
+ if(other.scrollTop!==view.y)other.scrollTop=view.y;
+ try{save();}catch{}
+ });
+ box.addEventListener("pointerdown",event=>{interacting.add(event.pointerId);updateButtons();});
+}
+for(const name of ["pointerup","pointercancel"])window.addEventListener(name,event=>{
+ interacting.delete(event.pointerId);updateButtons();});
+window.addEventListener("blur",()=>{interacting.clear();updateButtons();});
+(async()=>{
+ try{
+ const embedded=await decode(JSON.parse(el("review-data").textContent));
+ context=embedded.data.context;active=embedded.data.parent;activeHash=embedded.data.parent_packet_sha256;
+ key="architecture-review:"+await textHash(stable(context));
+ const saved=JSON.parse(sessionStorage.getItem(key)??"null");
+ if(saved){
+ if(saved.activePacket){
+ const accepted=await decode(saved.activePacket);
+ assert(same(accepted.data.context,context),"Saved review belongs to another context");
+ assert(saved.receipt?.packet_sha256===accepted.packet.sha256&&
+ same(saved.receipt.revision,accepted.data.candidate.snapshot.identity),"Saved receipt identity differs");
+ activePacket=accepted.packet;active=accepted.data.candidate;activeHash=accepted.packet.sha256;
+ reference=accepted.data.parent;receipt=saved.receipt;
+ activeChanges=accepted.data.changes??[];
+ }
+ if(saved.view){
+ assert(Number.isInteger(saved.view.page)&&saved.view.page>=1&&saved.view.page<=active.pages.length&&
+ Number.isFinite(saved.view.zoom)&&saved.view.zoom>=25&&saved.view.zoom<=400&&
+ [saved.view.x,saved.view.y].every(x=>Number.isFinite(x)&&x>=0),"Invalid saved view state");
+ view=saved.view;
+ }
+ if(saved.pending){const staged=await decode(saved.pending);admit(staged);pending=staged;}
+ }
+ if(!pending){
+ if(embedded.packet.sha256===activeHash){
+ notice("Restored applied offline revision and view; older embedded data was not reapplied.");
+ }else{
+ try{admit(embedded);pending=embedded;notice("Embedded revision is pending. Apply only when ready.");}
+ catch(error){notice("Older/unrelated embedded revision blocked; retained applied review: "+error.message);}
+ }
+ }
+ ready=true;paint();save();
+ }catch(error){ready=false;updateButtons();notice("Review could not be opened: "+error.message);}
+})();
+</script></html>

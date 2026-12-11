@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Draft-punk | Constraint-driven editing workspace</title>
+<style>
+body{margin:0;background:#101923;color:#edf3f7;font:15px system-ui}
+header,aside{padding:16px}h1{font-size:23px}h2{font-size:18px}
+header{overflow-wrap:anywhere}.layout>section,.layout>aside{min-width:0}
+button,input,select,textarea{font:inherit;padding:6px;max-width:100%;box-sizing:border-box}
+button{cursor:pointer}label{display:block;margin:8px 0}textarea{width:100%;min-height:55px}
+.layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(320px,2fr)}
+.viewport{overflow:auto;height:73vh;background:#53616c;margin:12px;position:relative}
+#sheet{position:relative;touch-action:none}#drawing{display:block;max-width:none;user-select:none}
+#overlay{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;border:2px solid #ffd080;background:#ffd08020;box-sizing:border-box}
+#selection{border:2px dashed #7ee787;position:absolute;pointer-events:none;box-sizing:border-box}
+.panel{background:#203343;margin:8px 0;padding:12px;border:1px solid #718593}
+.warning,#message{color:#ffd080;white-space:pre-wrap}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap}.item{padding:8px;border-bottom:1px solid #718593;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:bold}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.options svg{background:white;width:100%;height:auto}.option{min-width:0;overflow-wrap:anywhere}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.viewport{height:55vh}}
+</style>
+<header>
+<h1>Draft-punk | Constraint-driven editing</h1>
+<p class="warning">Source inspection and editing preparation, NOT a checked review or Apply surface.
+PDF markup cannot replace original geometry or conflicting original notes. NOT FOR CONSTRUCTION.</p>
+<p id="identity"></p><p id="save-state" role="status">Project snapshot loaded. No unsaved changes.</p>
+<div class="row"><button id="export">Download workspace edits</button>
+<label>Load edits/responses <input id="import" type="file" accept=".json,application/json"></label></div>
+<p id="message" role="status"></p>
+<details><summary>Save and resume</summary>
+<p>Changes here are memory-only. Download starts an export; it does not prove a saved file or update the project.
+Import the downloaded bundle with the copied runtime, then generate a fresh workspace page.
+Keep conflicting response bundles for explicit reconciliation. No changes are sent over a network.</p>
+<pre>python .\runtime\drawing_revision.py workspace import . --input &lt;downloaded-bundle.json&gt;
+python .\runtime\drawing_revision.py workspace render . --output &lt;new-workspace-page.html&gt;</pre>
+<p>If a colleague replied to an earlier workspace snapshot of the same drawing,
+prepare a three-way reconciliation instead of replacing current work:</p>
+<pre>python .\runtime\drawing_revision.py workspace reconcile . --input &lt;response.json&gt; --output &lt;merge-preview.json&gt; --review-output &lt;merge-review.html&gt;</pre>
+<p>Review every conflicting record in that page, download the decisions and run
+its commit command. Different drawing revisions still require manual re-anchoring.</p>
+</details>
+</header>
+<main class="layout"><section>
+<div class="row">
+<label>Page <select id="page" aria-label="Page"></select></label>
+<label>Zoom % <input id="zoom" type="number" value="100" min="25" max="400" step="25"></label>
+</div>
+<p>Drag a rectangle to anchor evidence, an issue or an explicit PDF change scope.
+Alternatively enter paper coordinates below. Drawing coordinates are not model dimensions.</p>
+<div class="viewport" id="viewport"><div id="sheet"><img id="drawing" draggable="false" alt="Current source or checked candidate sheet">
+<div id="overlay"></div><div id="selection" hidden></div></div></div>
+<div class="panel"><h2>Anchor / change scope</h2>
+<label>Rectangle [x0,y0,x1,y1] in paper points <input id="rect" value="" placeholder="20,20,120,80"></label>
+<p id="frame"></p>
+<label>PDF view ID <select id="scope-view"></select></label>
+<button id="scope">Set allowed scope (replaces draft region)</button>
+<button id="protect">Add protected rectangle to this scope</button>
+<p class="warning">Allowed regions are explicit permissions for this proposal, not proof that every intended change is safe.</p>
+<div id="scopes"></div>
+</div>
+<div class="panel"><h2>Pictured alternatives</h2><div id="studies"></div>
+<p>Two/four-option studies are created by the existing checkpoint renderer and imported through the CLI.
+Every option must be pictured and bound to this exact workspace context before promotion.</p></div>
+</section><aside>
+<div class="panel"><h2>Evidence and proposed facts</h2>
+<details><summary>Inspect selectable PDF text</summary>
+<p>Text belongs to the displayed editing base (original and, on candidates, generated notes).
+It is unverified evidence, not a measured dimension or confirmed fact. Invisible or incorrect PDF text
+layers are possible. Compare the excerpt and its location with the visible drawing.</p>
+<p id="text-status"></p>
+<button id="inspect-text">Find text fully inside anchor rectangle</button>
+<div id="text-results"></div>
+<p>No OCR is run. For raster sheets, clipped text boxes or ambiguous content, use the manual excerpt form below.</p>
+</details>
+<label>Evidence ID <input id="evidence-id" placeholder="existing-condition"></label>
+<label>Exact observation / excerpt <textarea id="excerpt"></textarea></label>
+<label>Source / who supplied it <input id="evidence-source"></label>
+<button id="add-evidence">Add anchored evidence</button><div id="evidence"></div>
+<label>Fact <select id="fact"></select></label>
+<div class="row"><label>Value <input id="value" type="number" step="any"></label>
+<label>Unit <input id="unit"></label></div>
+<label>Fact source <input id="fact-source"></label>
+<button id="propose-fact">Record proposed fact with selected evidence</button>
+<div id="facts"></div>
+</div>
+<div class="panel"><h2>Questions and unresolved work</h2>
+<label>Issue ID <input id="issue-id" placeholder="confirm-datum"></label>
+<label>Question <textarea id="question"></textarea></label>
+<label><input id="blocking" type="checkbox"> Blocks this drawing edit</label>
+<button id="add-issue">Add anchored issue</button>
+<label>Filter <select id="filter"><option>all</option><option>open</option><option>answered</option>
+<option>resolved</option><option>needs_recheck</option><option>blocking</option></select></label>
+<div id="issues"></div></div>
+<div class="panel"><h2>Code and client requirement matrix</h2>
+<p class="warning">Sources and applicability are supplied declarations. A numerical pass is not overall code compliance.
+Code requirements cannot be traded against client preferences.</p>
+<label>ID <input id="req-id"></label><label>Description <input id="req-description"></label>
+<label>Kind <select id="req-kind"><option>client</option><option>code</option><option>existing</option><option>manufacturer</option></select></label>
+<label><input id="req-mandatory" type="checkbox" checked> Mandatory</label>
+<label>Reference <input id="req-reference"></label>
+<div id="code-fields">
+<label>Jurisdiction <input id="req-jurisdiction"></label><label>Adopted edition <input id="req-edition"></label>
+<label>Amendments (state none if verified) <input id="req-amendments"></label>
+<label>Section <input id="req-section"></label><label>Accessed date <input id="req-accessed" type="date"></label></div>
+<label>Applicability <select id="req-applicability"><option>unknown</option><option>applicable</option><option>not_applicable</option></select></label>
+<label>Applicability evidence <input id="req-app-evidence"></label>
+<label>Checked fact <select id="req-fact"></select></label>
+<label>Comparison <select id="req-op"><option>&gt;=</option><option>&lt;=</option><option>&gt;</option><option>&lt;</option><option>==</option></select></label>
+<label>Threshold <input id="req-value" type="number" step="any"></label>
+<label>Unit <input id="req-unit"></label>
+<button id="add-requirement">Add declared numeric requirement</button><div id="requirements"></div>
+<p>Non-numeric interpretations use explicit sourced review records through the CLI bundle.
+They remain unknown unless tied to the exact brief-input hash.</p></div>
+<div class="panel"><h2>Prepare a coordinated edit</h2>
+<label>New revision ID <input id="revision-id" placeholder="markup-01"></label>
+<label>Requested change / client goal <textarea id="delta"></textarea></label>
+<button id="download-proposal">Download fact-edit proposal</button>
+<p>Confirm the fact above, declare every affected PDF view's scope, and save/import workspace edits first.
+The CLI checks requirements, blockers, permissions and dependencies before generation.</p>
+<pre id="commands"></pre><h3>Current sourced dimensions</h3><div id="dimensions"></div>
+<h3>Declared dependent views</h3><div id="dependencies"></div>
+<p class="warning">Original note semantics, undeclared relationships and engineering remain unchecked.</p></div>
+</aside></main>
+<script id="workspace-data" type="application/json">__WORKSPACE__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("workspace-data").textContent);
+const el=id=>document.getElementById(id),copy=x=>structuredClone(x);
+let bundle=copy(data.bundle),dirty=false,page=1,zoom=100,start=null,textPage=null;
+const state=()=>bundle.state,svg=data.mode==="bounded-nts-svg";
+const notice=s=>{el("message").textContent=s;};
+const check=(condition,message)=>{if(!condition)throw Error(message);};
+const txt=id=>{const value=el(id).value.trim();check(value,"Complete "+id);return value;};
+const number=id=>{const raw=el(id).value;check(raw.trim()!=="","Complete "+id);
+ const value=Number(raw);check(Number.isFinite(value),"Invalid "+id);return value;};
+function changed(){dirty=true;el("save-state").textContent="UNSAVED workspace edits: download and import to persist.";
+ paintLists();}
+function run(action){return()=>{try{action();}catch(error){notice(error.message);}};}
+function add(list,item){check(/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(item.id),"Invalid ID");
+ check(!state()[list].some(x=>x.id===item.id),"ID already exists");state()[list].push(item);changed();}
+function download(value,name){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:"application/json"}));
+ const link=document.createElement("a");link.href=url;link.download=name;link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function anchor(){
+ const rect=txt("rect").split(",").map(s=>Number(s.trim())),p=data.pages[page-1];
+ check(rect.length===4&&rect.every(Number.isFinite)&&rect[0]>=0&&rect[1]>=0&&
+ rect[0]<rect[2]&&rect[1]<rect[3]&&rect[2]<=p.width_pt&&rect[3]<=p.height_pt,
+ "Rectangle must fit current sheet");
+ return {page,rect_pt:rect,frame:svg?"svg-top-left-pt":"crop-lower-left-pt"};
+}
+function node(tag,text){const value=document.createElement(tag);if(text!==undefined)value.textContent=text;return value;}
+function list(id,items,render){el(id).replaceChildren(...items.map(render));}
+function item(text){const value=node("div",text);value.className="item";return value;}
+function jump(a){page=a.page;el("rect").value=a.rect_pt.join(",");paint();}
+function mark(a,label){
+ if(a.page!==page)return;
+ const p=data.pages[page-1],r=a.rect_pt,box=node("div");box.className="pin";box.title=label;
+ Object.assign(box.style,{left:r[0]*zoom/100+"px",top:(svg?r[1]:p.height_pt-r[3])*zoom/100+"px",
+ width:(r[2]-r[0])*zoom/100+"px",height:(r[3]-r[1])*zoom/100+"px"});
+ el("overlay").append(box);
+}
+function paint(){
+ const p=data.pages[page-1];el("page").value=String(page);
+ const layer=p.text_layer;
+ el("text-status").textContent=layer.status+": "+layer.message+
+ " Omitted out-of-sheet/degenerate text boxes: "+layer.omitted_boxes+".";
+ el("inspect-text").disabled=layer.status!=="available";
+ if(textPage!==page){el("text-results").replaceChildren();textPage=page;}
+ el("drawing").src="data:image/png;base64,"+p.png_base64;
+ el("drawing").style.width=p.width_pt*zoom/100+"px";
+ el("sheet").style.width=p.width_pt*zoom/100+"px";
+ el("sheet").style.height=p.height_pt*zoom/100+"px";
+ el("frame").textContent=svg?"SVG top-left paper points; NTS, not model dimensions.":
+ "CropBox-relative lower-left paper points; original sheet geometry unchanged.";
+ el("overlay").replaceChildren();
+ for(const issue of state().issues)mark(issue.anchor,issue.id+": "+issue.status);
+ for(const evidence of state().evidence)mark(evidence.anchor,evidence.id);
+}
+function paintLists(){
+ list("evidence",state().evidence,e=>{
+ const box=item(e.id+" / "+e.method+": "+e.excerpt+" ["+e.source+"]"),button=node("button","Locate");
+ button.onclick=()=>jump(e.anchor);box.append(button);return box;});
+ list("facts",state().facts,f=>{
+ const box=item(f.id+": "+f.fact.value+" "+f.fact.unit+" / "+f.disposition);
+ if(f.disposition==="proposed"){const button=node("button","Confirm sourced fact");
+ button.onclick=()=>{f.disposition="confirmed";f.fact.status="confirmed";changed();};box.append(button);}
+ return box;});
+ const filter=el("filter").value;
+ list("issues",state().issues.filter(i=>filter==="all"||(filter==="blocking"?i.blocking:i.status===filter)),i=>{
+ const box=item(i.id+" / "+i.status+(i.blocking?" / BLOCKING":"")+": "+i.question);
+ const locate=node("button","Locate");locate.onclick=()=>jump(i.anchor);box.append(locate);
+ const response=node("textarea");response.value=i.response;response.setAttribute("aria-label","Response "+i.id);box.append(response);
+ const answer=node("button","Record answer");answer.onclick=run(()=>{
+ check(response.value.trim(),"Supply an answer");i.response=response.value;i.status="answered";changed();});box.append(answer);
+ const resolution=node("input");resolution.value=i.resolution;resolution.placeholder="Resolution evidence / reviewer source";
+ resolution.setAttribute("aria-label","Resolution "+i.id);box.append(resolution);
+ const resolve=node("button","Resolve");resolve.onclick=run(()=>{
+ check(response.value.trim()&&resolution.value.trim(),"Answer and resolution evidence required");
+ i.response=response.value;i.resolution=resolution.value;i.status="resolved";changed();});box.append(resolve);
+ const reopen=node("button","Reopen");reopen.onclick=()=>{i.status="open";changed();};box.append(reopen);return box;});
+ list("requirements",state().requirements,r=>item(r.id+" / "+(r.mandatory?"mandatory":"preference")+
+ " / applicability "+r.applicability.status+": "+r.description+" ["+r.source.reference+"]"));
+ list("scopes",state().scopes,s=>item(s.id+" / page "+s.page+": allowed "+
+ JSON.stringify(s.allowed_rects_pt)+" protected "+JSON.stringify(s.protected_rects_pt)));
+ el("studies").replaceChildren();
+ for(const study of state().studies){
+ const panel=node("section");panel.append(node("h3",study.id+": "+study.checkpoint.question));
+ const options=node("div");options.className="options";
+ for(const option of study.checkpoint.options){
+ const box=node("div");box.className="option";box.append(node("h4",option.id+": "+option.title));
+ const ns="http://www.w3.org/2000/svg",image=document.createElementNS(ns,"svg");
+ const [low,high]=study.checkpoint.bounds_mm;
+ image.setAttribute("viewBox",`${low[0]} ${-high[1]} ${high[0]-low[0]} ${high[1]-low[1]}`);
+ for(const kind of ["material","voids"])for(const points of option[kind]){
+ const polygon=document.createElementNS(ns,"polygon");polygon.setAttribute("points",points.map(([x,y])=>`${x},${-y}`).join(" "));
+ polygon.setAttribute("fill",kind==="material"?"#cbd9e5":"white");polygon.setAttribute("stroke","#222");image.append(polygon);}
+ for(const label of option.labels){const text=document.createElementNS(ns,"text");
+ text.setAttribute("x",label.at[0]);text.setAttribute("y",-label.at[1]);
+ text.setAttribute("font-size",Math.max(high[0]-low[0],high[1]-low[1])/45);
+ text.textContent=label.text;image.append(text);}
+ box.append(image);const choose=node("button","Prepare "+option.id);
+ choose.onclick=run(()=>{check(!dirty,"Save/import edits and reopen a fresh page before choosing");
+ check(study.basis_sha256===data.basis_sha256,"Stale alternatives; refresh study");
+ notice("Preview and promote through the copied runtime. Selection is not Apply.");
+ el("commands").textContent=`python .\\runtime\\drawing_revision.py workspace preview . --study ${study.id} --option ${option.id}\n`+
+ `python .\\runtime\\drawing_revision.py workspace promote . --study ${study.id} --option ${option.id} --expected-head ${data.head_sha256}`;
+ });box.append(choose);options.append(box);}
+ panel.append(options);el("studies").append(panel);}
+ paint();
+}
+el("add-evidence").onclick=run(()=>add("evidence",{id:txt("evidence-id"),anchor:anchor(),
+ excerpt:txt("excerpt"),source:txt("evidence-source"),method:"manual"}));
+el("inspect-text").onclick=run(()=>{
+ const selected=anchor(),layer=data.pages[page-1].text_layer,r=selected.rect_pt;
+ const matches=layer.items.filter(item=>{
+ const b=item.anchor.rect_pt;return r[0]<=b[0]&&r[1]<=b[1]&&b[2]<=r[2]&&b[3]<=r[3];});
+ el("text-results").replaceChildren();
+ if(!matches.length)el("text-results").append(node("p",
+ "No complete selectable text boxes in this rectangle. Expand the anchor or transcribe manually; absence of extraction does not mean absence of a note."));
+ for(const candidate of matches){
+ const box=item(candidate.excerpt),locate=node("button","Locate excerpt");
+ locate.onclick=()=>jump(candidate.anchor);box.append(locate);
+ const retain=node("button","Retain unverified excerpt as evidence");
+ retain.onclick=run(()=>{
+ let suffix=1;while(state().evidence.some(e=>e.id===`pdf-text-${page}-${suffix}`))suffix++;
+ const id=el("evidence-id").value.trim()||`pdf-text-${page}-${suffix}`;
+ const source="Unverified PDF text layer; editing base "+bundle.base.id+
+ "; original source SHA256 "+bundle.source_sha256;
+ add("evidence",{id,anchor:copy(candidate.anchor),excerpt:candidate.excerpt,source,method:"pdf-text"});
+ el("evidence-id").value=id;el("excerpt").value=candidate.excerpt;el("evidence-source").value=source;
+ jump(candidate.anchor);notice("Excerpt retained as UNSAVED evidence only. No fact was proposed or confirmed.");
+ });box.append(retain);el("text-results").append(box);}
+});
+el("propose-fact").onclick=run(()=>{
+ const evidence=txt("evidence-id");check(state().evidence.some(e=>e.id===evidence),"Add selected evidence first");
+ const proposal={id:txt("fact"),fact:{value:number("value"),unit:txt("unit"),status:"estimated",
+ source:txt("fact-source")},evidence:[evidence],disposition:"proposed"};
+ const existing=state().facts.findIndex(f=>f.id===proposal.id);
+ if(existing<0)add("facts",proposal);else{state().facts[existing]=proposal;changed();}});
+el("add-issue").onclick=run(()=>add("issues",{id:txt("issue-id"),anchor:anchor(),question:txt("question"),
+ status:"open",blocking:el("blocking").checked,response:"",resolution:"",dependencies:[txt("fact")]}));
+el("scope").onclick=run(()=>{
+ check(!svg,"SVG edit permissions are frozen in its contract");
+ const a=anchor(),id=txt("scope-view"),existing=state().scopes.find(s=>s.id===id);
+ check(data.coordination?.views[id]?.page===a.page,"Select the declared view's page first");
+ if(existing){existing.allowed_rects_pt=[a.rect_pt];changed();}
+ else add("scopes",{id,page:a.page,allowed_rects_pt:[a.rect_pt],protected_rects_pt:[]});});
+el("protect").onclick=run(()=>{
+ const scope=state().scopes.find(s=>s.id===txt("scope-view")),a=anchor();
+ check(scope&&scope.page===a.page,"Select a scope on this page first");
+ scope.protected_rects_pt.push(a.rect_pt);changed();});
+el("req-kind").onchange=()=>{
+ const code=el("req-kind").value==="code";el("code-fields").hidden=!code;
+ if(code)el("req-mandatory").checked=true;el("req-mandatory").disabled=code;};
+el("add-requirement").onclick=run(()=>{
+ const kind=txt("req-kind"),source={reference:txt("req-reference")};
+ if(kind==="code")for(const key of ["jurisdiction","edition","amendments","section","accessed"])source[key]=txt("req-"+key);
+ add("requirements",{id:txt("req-id"),kind,description:txt("req-description"),
+ mandatory:kind==="code"||el("req-mandatory").checked,source,
+ applicability:{status:txt("req-applicability"),evidence:txt("req-app-evidence")},
+ check:{kind:"numeric",fact:txt("req-fact"),unit:txt("req-unit"),operator:txt("req-op"),value:number("req-value")}});});
+el("export").onclick=()=>{
+ download(bundle,"draft-punk-workspace-edits.json");
+ el("save-state").textContent="Export requested; verify the downloaded file and import it into the project. Local edits remain uncommitted.";
+ notice("Export does not update project files. Use the save/resume commands above.");};
+el("import").onchange=async()=>{
+ const previous=bundle,wasDirty=dirty;
+ try{
+ const file=el("import").files[0];check(file&&file.size<=4000000,"Choose a bundle under 4 MB");
+ const incoming=JSON.parse(await file.text());
+ check(incoming.kind===bundle.kind&&incoming.schema_version===1&&incoming.source_sha256===bundle.source_sha256&&
+ JSON.stringify(incoming.base)===JSON.stringify(bundle.base)&&
+ incoming.expected_head_sha256===bundle.expected_head_sha256, "Wrong source or stale response; retain bundle for CLI reconciliation");
+ check(!dirty,"Export existing local edits before replacing them");
+ for(const key of ["evidence","facts","issues","requirements","scopes","studies"])check(Array.isArray(incoming.state[key]),"Invalid state");
+ bundle=incoming;changed();notice("Loaded as unsaved edits only. CLI import performs authoritative validation.");
+ }catch(error){bundle=previous;dirty=wasDirty;paintLists();
+ notice("Bundle rejected; existing edits retained: "+error.message);}finally{el("import").value="";}
+};
+el("download-proposal").onclick=run(()=>{
+ check(!dirty,"Save/import workspace edits and reopen a fresh page first");
+ const fact=txt("fact"),confirmed=state().facts.find(f=>f.id===fact&&f.disposition==="confirmed");
+ check(confirmed,"Record and confirm a sourced fact proposal first");
+ check(confirmed.fact.value===number("value")&&confirmed.fact.unit===txt("unit")&&
+ confirmed.fact.source===txt("fact-source"),"Record and confirm the current form values before downloading");
+ const delta=txt("delta"),revision=txt("revision-id");
+ check(/^[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(revision),"Invalid revision ID");
+ const names=new Set(!svg&&data.brief.revision.parent_id===null?Object.keys(data.coordination?.views??{}):
+ data.brief.revision.dependencies[fact]??[]);
+ check(names.size,"This fact has no declared editable views");
+ const targets=[...names].sort().map(id=>{
+ if(svg)return {id,detail:id,reason:delta,operations:[]};
+ const scope=state().scopes.find(s=>s.id===id);check(scope,"Declare explicit scope for "+id);
+ return {...copy(scope),detail:id,reason:delta,operations:[]};});
+ const proposal={schema_version:1,revision_id:revision,parent_id:bundle.base.id,
+ source_sha256:bundle.source_sha256,delta,updates:{[fact]:copy(confirmed.fact)},targets};
+ download(proposal,"drawing-edit-proposal.json");
+ el("commands").textContent="python .\\runtime\\drawing_revision.py workspace preview . --proposal <drawing-edit-proposal.json>\n"+
+ "python .\\runtime\\drawing_revision.py workspace promote . --proposal <drawing-edit-proposal.json> --expected-head "+data.head_sha256;
+});
+el("filter").onchange=paintLists;
+el("page").onchange=()=>{page=Number(el("page").value);paint();};
+el("zoom").onchange=run(()=>{const value=number("zoom");check(value>=25&&value<=400,"Zoom must be 25-400%");zoom=value;paint();});
+function position(event){
+ const r=el("sheet").getBoundingClientRect(),p=data.pages[page-1];
+ const x=Math.max(0,Math.min(p.width_pt,(event.clientX-r.left)*100/zoom));
+ const y=Math.max(0,Math.min(p.height_pt,(event.clientY-r.top)*100/zoom));
+ return [x,svg?y:p.height_pt-y];
+}
+el("sheet").onpointerdown=event=>{
+ if(event.button!==0)return;start=position(event);el("sheet").setPointerCapture(event.pointerId);event.preventDefault();};
+el("sheet").onpointermove=event=>{
+ if(!start)return;const end=position(event),r=[Math.min(start[0],end[0]),Math.min(start[1],end[1]),
+ Math.max(start[0],end[0]),Math.max(start[1],end[1])];
+ el("rect").value=r.map(n=>Number(n.toFixed(3))).join(",");
+ const box=el("selection"),p=data.pages[page-1];box.hidden=false;
+ Object.assign(box.style,{left:r[0]*zoom/100+"px",top:(svg?r[1]:p.height_pt-r[3])*zoom/100+"px",
+ width:(r[2]-r[0])*zoom/100+"px",height:(r[3]-r[1])*zoom/100+"px"});};
+el("sheet").onpointerup=()=>{start=null;};
+el("sheet").onpointercancel=()=>{start=null;};
+window.addEventListener("beforeunload",event=>{if(dirty){event.preventDefault();event.returnValue="";}});
+el("identity").textContent="Source "+bundle.source_sha256+" / editing base "+bundle.base.id+
+ " / head "+data.head_sha256;
+data.pages.forEach((p,index)=>{const option=node("option",String(index+1));option.value=String(index+1);el("page").append(option);});
+for(const name of Object.keys(data.brief.dimensions))for(const id of ["fact","req-fact"]){
+ const option=node("option",name);option.value=name;el(id).append(option);}
+for(const name of Object.keys(data.coordination?.views??{})){
+ const option=node("option",name);option.value=name;el("scope-view").append(option);}
+el("scope").disabled=svg;el("protect").disabled=svg;
+el("fact").onchange=()=>{
+ const f=state().facts.find(p=>p.id===el("fact").value)?.fact??data.brief.dimensions[el("fact").value];
+ el("value").value=String(f.value);el("unit").value=f.unit;el("fact-source").value=f.source;};
+el("fact").onchange();el("req-kind").onchange();
+el("req-fact").onchange=()=>{el("req-unit").value=data.brief.dimensions[el("req-fact").value].unit;};
+el("req-fact").onchange();
+for(const [name,fact] of Object.entries(data.brief.dimensions))
+ el("dimensions").append(item(`${name}: ${fact.value} ${fact.unit} / ${fact.status} / ${fact.source}`));
+for(const [name,views] of Object.entries(data.brief.revision.dependencies))
+ el("dependencies").append(item(name+" -> "+views.join(", ")));
+window.draftPunkWorkspace={getState:()=>copy({bundle,dirty,page,zoom})};
+paintLists();
+</script></html>

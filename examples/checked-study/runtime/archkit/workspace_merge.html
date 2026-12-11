@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Draft-punk | Reviewer response reconciliation</title>
+<style>
+body{margin:24px;background:#101923;color:#edf3f7;font:15px system-ui}
+main{max-width:1400px;margin:auto}h1{font-size:24px}h2{font-size:19px}
+button,select{font:inherit;padding:8px}section{border:1px solid #718593;padding:12px;margin:16px 0}
+.versions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#203343;padding:12px}
+header,p,li{overflow-wrap:anywhere}.warning,#message{color:#ffd080}
+@media(max-width:850px){.versions{grid-template-columns:1fr}}
+</style>
+<main><header><h1>Review a response without losing current work</h1>
+<p class="warning">Collaboration reconciliation only. This page cannot change drawings, choose an assembly,
+operate Apply or grant professional approval. Reviewer identity is unauthenticated.</p>
+<p id="identity"></p><p id="status"></p><p id="message" role="status"></p>
+</header>
+<h2>Independent changes</h2><ul id="changes"></ul>
+<h2>Rechecks and validation</h2><ul id="checks"></ul>
+<p>Conflicts are whole records: answer, status and resolution stay together.
+Keeping current explicitly declines that part of the incoming response.
+The original response remains embedded in the saved merge preview.</p>
+<div id="conflicts"></div>
+<button id="download" disabled>Download reviewed merge decisions</button>
+<pre id="commands"></pre>
+<p>Downloading does not commit anything. The CLI recomputes the merge, validates all
+chosen records, and rejects a changed head. Keep this preview and the original response.</p>
+</main>
+<script id="merge-data" type="application/json">__MERGE__</script>
+<script>
+"use strict";
+const report=JSON.parse(document.getElementById("merge-data").textContent);
+const el=id=>document.getElementById(id);
+function node(tag,text){const value=document.createElement(tag);value.textContent=text;return value;}
+const decisions=structuredClone(report);
+function update(){
+ const unresolved=decisions.conflicts.filter(c=>c.choice===null).length;
+ el("status").textContent=report.status==="already-integrated"?
+ "This exact response was already integrated. No changes will be replayed.":
+ `${report.conflicts.length} conflicting record(s); ${unresolved} still need a choice.`;
+ el("download").disabled=unresolved>0;
+}
+el("identity").textContent="Source "+report.source_sha256+" / head "+report.expected_head_sha256;
+for(const change of report.changes)
+ el("changes").append(node("li",`${change.collection}/${change.id}: ${change.action}`));
+if(!report.changes.length)el("changes").append(node("li","No independent incoming changes."));
+for(const name of report.rechecks)
+ el("checks").append(node("li","Issue needs recheck: "+name));
+for(const name of report.unconfirmed_facts)
+ el("checks").append(node("li","Changed evidence requires fresh fact confirmation: "+name));
+for(const study of report.study_status)
+ el("checks").append(node("li",`Study ${study.id}: ${study.status}`));
+for(const error of report.validation_errors)
+ el("checks").append(node("li","Validation hold: "+error));
+if(report.conflicts.length)el("checks").append(node("li",
+ "Recheck/validation summary initially uses current records at conflicts. The CLI revalidates your final choices."));
+report.conflicts.forEach((conflict,index)=>{
+ const section=document.createElement("section");
+ section.append(node("h2",conflict.collection+"/"+conflict.id));
+ const versions=document.createElement("div");versions.className="versions";
+ for(const [key,title] of [["base","Shared base"],["current","Current project"],["incoming","Reviewer response"]]){
+ const column=document.createElement("div");column.append(node("h3",title));
+ column.append(node("pre",conflict[key]===null?"[record absent]":JSON.stringify(conflict[key],null,2)));
+ versions.append(column);}
+ section.append(versions);
+ const label=node("label","Disposition ");
+ const select=document.createElement("select");select.setAttribute("aria-label","Disposition "+conflict.collection+"/"+conflict.id);
+ for(const [value,title] of [["","Choose explicitly"],["current","Keep current"],["incoming","Use incoming"]]){
+ const option=node("option",title);option.value=value;select.append(option);}
+ select.addEventListener("change",()=>{decisions.conflicts[index].choice=select.value||null;update();});
+ label.append(select);section.append(label);el("conflicts").append(section);
+});
+el("download").addEventListener("click",()=>{
+ if(decisions.conflicts.some(c=>c.choice===null))return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify(decisions,null,2)],{type:"application/json"}));
+ const link=document.createElement("a");link.href=url;link.download="draft-punk-merge-decisions.json";link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ el("message").textContent="Export requested. Verify the downloaded file; project state is unchanged.";
+ el("commands").textContent="python .\\runtime\\drawing_revision.py workspace merge . --input <downloaded-decisions.json> --expected-head "+
+ report.expected_head_sha256;
+});
+update();
+</script></html>

@@ -1,0 +1,28 @@
+{
+  "copy_mode": "scoped deterministic-replay, four-choice and responsive-heading patches",
+  "files": {
+    "LICENSE": {
+      "bundled_path": "drawing-revision/scripts/archkit/shared/LICENSE",
+      "bundled_sha256": "f935639b96a228427f9c73e4453e8347fb9c227fc16d4aa4f7079046b149c2c6",
+      "copy_mode": "unchanged",
+      "origin_path": "LICENSE",
+      "source_sha256": "f935639b96a228427f9c73e4453e8347fb9c227fc16d4aa4f7079046b149c2c6"
+    },
+    "checkpoint.py": {
+      "bundled_path": "drawing-revision/scripts/archkit/shared/checkpoint.py",
+      "bundled_sha256": "89a2c33fc5bcc831245a8258934d08b237367e683e17dc6556b6a6c2b17f960c",
+      "copy_mode": "qualified-patch",
+      "origin_path": "cad-design/scripts/foundation/cadkit/checkpoint.py",
+      "source_sha256": "8163fc1cd42ed61e09a4f536e6da671d0e1661901aadff976ac74f0e9c4c3bbd"
+    },
+    "revision.py": {
+      "bundled_path": "drawing-revision/scripts/archkit/shared/revision.py",
+      "bundled_sha256": "669caaae2f279bd07426aa6404c78286e433324ef2fe0f327ea847350dae4eff",
+      "copy_mode": "qualified-patch",
+      "origin_path": "cad-design/scripts/foundation/cadkit/revision.py",
+      "source_sha256": "d1927e41be97df97b25e7a0745a1fa2a49158fb889c321dca00ddf6eccb1a0bd"
+    }
+  },
+  "origin": "Mechanical Design Toolkit 0.1.0-alpha.5",
+  "patch": "shared-foundation.patch"
+}
