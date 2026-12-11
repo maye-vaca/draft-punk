@@ -5,6 +5,14 @@ description: Inspect drawing formats and produce source-preserving PDF markup or
 
 # Source-preserving drawing revisions
 
+Read [completion and exact blockers](references/completion-and-blockers.md)
+at intake and handoff. Prioritize actual requested drawing completion; checked
+output, additive warnings, saved discussion and offline Apply are not completion
+when requested content remains incorrect. Check feasibility early and explain
+the exact undone change, evidence, category and enabling condition when blocked.
+For an architect-led two-case rehearsal, use
+[the smoke pilot](references/architect-smoke-pilot.md); it is not qualification.
+
 Read [format routing](references/format-routing.md), then
 [the PDF API](references/pdf-targeted-revisions.md) for PDF markup or
 [checked SVG concepts](references/checked-svg-concepts.md) for new NTS concepts.

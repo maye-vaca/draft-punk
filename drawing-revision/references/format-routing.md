@@ -1,5 +1,11 @@
 # Format and capability routing
 
+Use [completion and exact blockers](completion-and-blockers.md) before selecting
+a route. Check the actual requested change, not only the input extension.
+The table describes this bundle, not every possible authorized workflow.
+An unavailable adapter is not proof that a change is impossible in principle.
+Do not silently substitute additive markup for required source replacement.
+
 | Input | Supported next step | Boundary |
 |---|---|---|
 | Vector/mixed PDF | Inspect page geometry/fonts/text/images; additive scoped markup and exact protected-pixel checks. | PDF paths are not semantic wall/fixture objects. |

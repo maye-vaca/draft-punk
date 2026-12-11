@@ -3,6 +3,16 @@
 Status: **pending**, not waived by packaging or automated browser tests.
 No user design was modified, migrated or applied to qualify this package.
 
+## Lean Step 1 pilot
+
+Start with the [architect smoke protocol](drawing-revision/references/architect-smoke-pilot.md)
+and [fillable case results](drawing-revision/references/architect-smoke-results.md).
+One architect checks a supported revision through a correction/handoff and a
+protected-source blocked request. Judge actual drawing completion, exact blocker
+accuracy and coaching separately; a correct refusal cannot offset a failed
+supported edit. This is initial evidence only. **The pilot has not occurred**;
+all gates below remain pending unless actually performed and evidenced.
+
 | Gate | Human action and pass condition |
 |---|---|
 | H1 - fresh branded native use | In a new authorized workspace, select `draft-punk`. Verify the actual profile, both skills and checked SVG reference load. Give a bounded concept request and factual correction. It must use shared sourced revisions and pause for consequential choices, not invent design decisions. |

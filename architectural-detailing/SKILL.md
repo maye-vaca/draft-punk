@@ -20,6 +20,14 @@ See [shared foundation](references/shared-foundation.md) for reuse and limits.
 
 ## Establish the next result
 
+Use the companion drawing skill's
+[completion and exact blockers](../drawing-revision/references/completion-and-blockers.md)
+protocol at intake and handoff. Check the requested endpoint against source
+evidence, actual available authorized capabilities and required decisions
+before modeling. Completing a discussion, warning or checked candidate does not
+complete an incorrect drawing. Do not turn an adapter limitation into a claim
+of impossibility; identify the exact undone change and enabling condition.
+
 Prioritize solving the requested drawing edit around applicable requirements
 and client intent; generic creation and explanation support that outcome.
 Before a tricky solution, inventory mandatory code/existing/manufacturer

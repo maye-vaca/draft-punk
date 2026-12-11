@@ -110,6 +110,14 @@ flattened, resized or redrawn. See [format routing](drawing-revision/references/
 
 ## Quick start
 
+For the narrowed Step 1, use the
+[architect-led smoke pilot](drawing-revision/references/architect-smoke-pilot.md)
+and [fillable results](drawing-revision/references/architect-smoke-results.md).
+It prepares two synthetic cases outside the checkout, then lets an architect
+judge a supported correction and exact protected-source blocker. No architect
+run or actual-source acceptance is claimed. Development routing changes require
+manual host loading or a newly qualified package, not installer hash bypass.
+
 Use Python 3.10+ and a clean release extraction or clone:
 
 ```powershell
@@ -266,6 +274,16 @@ After intentional source or repository-metadata changes, the existing
 `file-hashes.json` no longer describes the working tree. Generate and qualify a
 new release before distributing an updated installable package; do not treat
 updated inventory hashes alone as new qualification evidence.
+
+For the focused development pilot checks (no release inventory rewrite):
+
+```powershell
+python -m unittest discover -s .\tests -p test_architect_smoke.py -v
+```
+
+The existing CI inventory gate will intentionally reject this changed source
+until a new release is qualified. These deterministic checks do not exercise
+native agent behavior, human Apply or architectural judgment.
 
 Rebuilding requires the original Mechanical Design Toolkit **0.1.0-alpha.5**
 source for exact shared-module provenance, Python's pinned dependencies, Node
