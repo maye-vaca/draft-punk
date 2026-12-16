@@ -17,6 +17,8 @@ Load [assembly decisions](references/assembly-decisions.md) before introducing a
 support, penetration, envelope or electrical strategy, and
 [coordination checks](references/coordination-checks.md) before delivery.
 See [shared foundation](references/shared-foundation.md) for reuse and limits.
+For manufacturer/product research or supporting equipment space planning, read
+[equipment evidence and envelopes](references/equipment-evidence.md).
 
 ## Establish the next result
 

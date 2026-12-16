@@ -17,6 +17,8 @@ Read [format routing](references/format-routing.md), then
 [the PDF API](references/pdf-targeted-revisions.md) for PDF markup or
 [checked SVG concepts](references/checked-svg-concepts.md) for new NTS concepts.
 Use [verification](references/revision-verification.md) for handoff.
+For supporting documentation or exports from a separately authorized geometry
+workflow, also use [deliverable fidelity](references/deliverable-fidelity.md).
 For staged review also read [checked 2D review](references/checked-2d-review.md).
 Use the companion architectural skill for construction interpretation and
 strategy decisions; do not treat PDF tooling as design expertise.
