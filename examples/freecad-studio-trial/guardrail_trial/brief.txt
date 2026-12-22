@@ -1,0 +1,35 @@
+Design a 6000x8000mm studio concept. Coordinates x east,y north, origin SW.
+Outside walls200, clear apartment x200..5800,y200..7800. No site/code claims.
+OUTPUT ONLY JSON, with this schema (numbers integer mm):
+{"rationale":"short","bathroom":{"x":int,"y":int,"w":int,"d":int},
+"entry":{"side":"S|N|W|E","offset":int,"hinge":"low|high"},
+"bath_door":{"side":"S|N|W|E","offset":int,"hinge":"low|high"},
+"windows":[{"id":"w1","side":"S|N|W|E","offset":int,"width":int},...],
+"items":[{"id":"name","x":int,"y":int,"w":int,"d":int,"front":"S|N|W|E"},...]}
+Rectangles use lower-left x,y and outside width w/depth d. Bathroom has100mm
+walls ALL FOUR sides. Clear=(w-200,d-200), minimum2000x2200 either orientation;
+therefore outside needs at least2200x2400 or2400x2200. Bath outside fits clear
+apartment. Wet objects fit inside bathroom inset100; dry objects entirely outside.
+Every item fits apartment, no positive-area item/item or item/wall overlap.
+Use exact item sizes, swap w/d for rotation:
+bed1400x2000,sofa2000x850,table900x900,kitchen600x2300,fridge600x600,
+wardrobe1600x600,shower1000x1000,toilet450x700,vanity800x500.
+front is the working side needing a clear600-deep rectangle along FULL frontage,
+at least600 wide centered if item side shorter. Front zone fits own room, no
+walls/items. Kitchen/wardrobe/sofa/vanity front is long edge; toilet front is450 end.
+Entry width900, bath door800, both inward. offset runs from wall's lower x for
+S/N, lower y for W/E; entry relative footprint origin, bath relative bath origin.
+Offset>=200 and offset+doorwidth<=walllength-200. Hinge low=lower along-coordinate
+endpoint, high=upper endpoint. Entire inward quarter-disk swing and full-width
+600-deep inside landing MUST clear walls/items. Open90degree door leaf is obstacle.
+Windows2or3,IDs w1,w2[,w3],width1200..2400,offset>=200,end<=walllength-200.
+External window/entry spans on same side must not overlap. Windows serve open
+area; do not put uncut bathroom walls directly behind exterior windows.
+GUARDRAIL required for trial screen (not code):600mm disk must travel entry to
+bath inside landing and every item FRONT center. Checker uses100mm grid.
+PREFERENCE only: keep tall fridge/wardrobe away from600mm interior window band.
+No arbitrary code. Choose meaningful placements yourself; no existing solution
+is supplied. One object of every due ID; no extras/duplicates. Missing future
+stages' objects is permitted ONLY at those earlier stages, never at final stage.
+Small schema example ONLY (not a layout):{"id":"table","x":2600,"y":3400,
+"w":900,"d":900,"front":"S"}. Do not assume its example position is suitable.

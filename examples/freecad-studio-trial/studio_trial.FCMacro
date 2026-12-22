@@ -1,0 +1,6 @@
+# Keep this macro beside studio_trial.py and run it inside FreeCAD.
+import FreeCAD
+from pathlib import Path
+macro_path = Path(__file__).resolve().with_name("studio_trial.py")
+exec(compile(macro_path.read_text(encoding="utf-8"), str(macro_path), "exec"),
+     {"__file__": str(macro_path), "__name__": "__main__"})
