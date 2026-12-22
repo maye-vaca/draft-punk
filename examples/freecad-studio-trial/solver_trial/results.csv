@@ -1,0 +1,13 @@
+phase,attempt,local_model,raw_intent_valid,screen_pass,bath,sleep,kitchen,windows,priority,inference_seconds,output_tokens,solver_seconds,search_nodes,full_checks,geometry_sha256,status
+qualification,manual_1,False,,True,SW,NE,W,"N,E",open_center,0,0,0.922,14,1,b931047ee3063a06525ad5ef2d1287d08c74c98106d357581ccc90cd3723cd82,screen_pass
+qualification,manual_2,False,,True,SE,NW,E,"N,W",sleep_privacy,0,0,0.812,13,1,09999ace3b6520bf41594afff5c4d718ef304af48c7dcc66e64cabda8325b71c,screen_pass
+qualification,manual_3,False,,True,NW,SE,W,"S,E",kitchen_daylight,0,0,0.656,11,1,965faaf5a2d5dc65ab67c43d0c757f0f3034212f7d9c68009ef32403878df4f2,screen_pass
+qualification,manual_4,False,,True,NE,SW,E,"S,W",open_center,0,0,0.594,10,1,044e6fb2ab46c45e42e332f474285cbeb9b4e750359bfe365d17f90110c18e30,screen_pass
+explore,111,True,True,True,NE,SW,E,"E,S",sleep_privacy,30.953,99,0.656,10,1,25315867b308bbf97316113825563c22bf7f985616b4ccc33671071ac8ef17b6,screen_pass
+explore,222,True,True,True,NW,SE,E,"E,W",open_center,4.61,89,0.609,10,1,66c3d3cdf856d7e3919bcbdfd1d09a28599800acfe84c140e0006012741d437d,screen_pass
+explore,333,True,True,True,NE,SW,S,"E,N",open_center,8.578,119,0.75,13,1,47eb510d01bdd2c250da6fbd754b6ff0db201eb9096e3a02d77caa168f6250aa,screen_pass
+confirm,444,True,True,True,NW,SE,S,"N,E",open_center,27.093,115,0.703,11,1,148f2993332d03840918c72552e2cd1c094957c24aedace3bf88e2586338b51c,screen_pass
+confirm,555,True,True,True,NW,SE,E,"S,E",kitchen_daylight,5.328,100,0.625,10,1,097184a6b84d4579a136f91cd5c94a0a3cb5ccc09722a5f1a1f3e277b4a4f162,screen_pass
+confirm,666,True,True,True,NE,SW,S,"W,N",sleep_privacy,5.109,89,0.61,11,1,823d45478ebf94cec1a0e0e1661735b1ec59e072c4911b8be96f464116ecd72a,screen_pass
+confirm,777,True,True,True,NE,SW,N,"N,E",open_center,6.031,139,0.859,19,1,8166850d468c14b67a1034f165c805643538e313058edc7de2c6c1e7bcc54a48,screen_pass
+confirm,888,True,True,True,NW,SE,S,"E,W",sleep_privacy,6.578,122,0.688,11,1,ff72c8c5a481f417780c362af0d055b934760bbb3d3c728a64e2fc81a4ee89ca,screen_pass

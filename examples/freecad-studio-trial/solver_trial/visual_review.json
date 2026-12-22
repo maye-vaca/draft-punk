@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-22",
+  "accepted_names": ["explore_111", "explore_222", "explore_333", "confirm_444", "confirm_555", "confirm_666", "confirm_777", "confirm_888"],
+  "qualification_reviewed": [
+    "qualification_manual_1",
+    "qualification_manual_2",
+    "qualification_manual_3",
+    "qualification_manual_4"
+  ],
+  "method": "Each full one-page actual PDF raster read individually via image view, not just file existence.",
+  "observations": [
+    "All four qualification, three exploratory and five fresh confirmation actual PDF drawings were individually read, with readable dimensions, room boundaries, fronts and door arcs.",
+    "Bath corners and bed-center quadrants visibly change as requested. All12 bathroom clear sizes are2400x2600mm.",
+    "Manual2 has tall wardrobe along west window, correctly disclosed as non-veto P_WINDOW_BUFFER rather than hidden.",
+    "Fridges can be far from kitchenette because kitchen/fridge adjacency is not a mandatory constraint; these are geometry-feasible concepts, not optimized kitchen designs.",
+    "Dining chairs, detailed sink/cooktop/fixtures and exterior context are absent; sofa/table relationships and furniture orientation need practical design refinement.",
+    "Explore111 local rationale claims SW maximizes entry distance although the entry is also south;333 claims south kitchen maximizes light without south glazing. Privacy, acoustic, daylight and ventilation rationales are unverified model text, explicitly labeled as such in revised drawings.",
+    "Fresh444 fridge occupies north-window buffer and666 wardrobe occupies west-window buffer; both disclosed non-veto preferences. Fresh777 has north kitchen and south fridge, illustrating unoptimized kitchen adjacency.",
+    "Fresh888 invents plumbing-stack justification without site facts; raw rationale remains unverified, not endorsed."
+  ],
+  "limits": [
+    "Screen acceptance of local intents is not acceptance of model rationale or a professionally usable apartment.",
+    "Native CAD reopened through FreeCAD API, not visually in GUI.",
+    "No professional/code, daylight/egress/accessibility or continuous-route certification."
+  ]
+}

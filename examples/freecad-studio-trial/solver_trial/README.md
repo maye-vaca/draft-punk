@@ -111,10 +111,11 @@ line-ending normalization, and invalidate historical runner/test hashes.
 Any deliberate pipeline change needs a separately reviewed fingerprint update;
 a verification failure must not be bypassed to claim historical replay.
 
-`verify_evidence.py` is intentionally deferred: its native/PDF/OCC assertions,
-historical manifests and result-count checks cannot run against this source
-subset. The offline commands above verify current-tree integrity and focused
-behavior, not historical requests, model provenance or final CAD results.
+The [curated evidence guide](EVIDENCE.md) documents the representative
+confirm_555 model/plan, scoped offline replay and optional native-regeneration
+tools. `verify_evidence.py` now defaults to that representative; its explicit
+full-bundle mode requires the separate original 211-file extraction. Neither
+mode claims a new native reopen, PDF rendering or inference run.
 
 ### Live phases are explicit, not part of offline verification
 
@@ -147,5 +148,6 @@ Acceptance uses the unchanged checker and separate intent checks. Solver and
 checker share geometric primitives, so they are not independent correctness
 proofs. The 600 mm disk/100 mm grid circulation screen remains approximate.
 A pass is not evidence of code compliance, accessibility, daylight, privacy
-or a fully furnished, comfortable design. Raw requests, experiment results
-and native CAD/export pipelines are not included in this slice.
+or a fully furnished, comfortable design. Raw requests and most native models
+remain external; historical result summaries and a representative native/export
+slice are described separately in the evidence guide.

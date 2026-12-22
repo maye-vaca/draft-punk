@@ -1,0 +1,578 @@
+[
+  {
+    "name": "qualification_manual_1",
+    "stage": 3,
+    "status": "FINAL_SCREEN_PASS",
+    "raw_positions_preserved": true,
+    "native_reopened": true,
+    "individual_solids_valid": true,
+    "object_count": 58,
+    "door_void_checks": [
+      {
+        "door": "External",
+        "sampled_wall_void_clear": true
+      },
+      {
+        "door": "Bathroom",
+        "sampled_wall_void_clear": true
+      }
+    ],
+    "freecad_version": [
+      "26",
+      "3",
+      "0",
+      "20261203 (Git shallow)",
+      "Unknown",
+      "2026/12/03 15:07:02",
+      "(HEAD detached at bdfd04f95)",
+      "bdfd04f951df2520c80ef7229a83e37b1d89d4a2"
+    ],
+    "intent": {
+      "bath_corner": "SW",
+      "sleep_corner": "NE",
+      "kitchen_side": "W",
+      "window_sides": [
+        "N",
+        "E"
+      ],
+      "priority": "open_center",
+      "reason": "Manual offline solver qualification: SW bath, NE sleeping zone; not local AI output."
+    },
+    "intent_checks": {
+      "bath_corner": true,
+      "sleep_corner": true,
+      "kitchen_side": true,
+      "window_sides": true
+    },
+    "source": "Manual offline qualification intent + deterministic placement",
+    "native_provenance_reopened": true
+  },
+  {
+    "name": "qualification_manual_2",
+    "stage": 3,
+    "status": "FINAL_SCREEN_PASS",
+    "raw_positions_preserved": true,
+    "native_reopened": true,
+    "individual_solids_valid": true,
+    "object_count": 58,
+    "door_void_checks": [
+      {
+        "door": "External",
+        "sampled_wall_void_clear": true
+      },
+      {
+        "door": "Bathroom",
+        "sampled_wall_void_clear": true
+      }
+    ],
+    "freecad_version": [
+      "26",
+      "3",
+      "0",
+      "20261203 (Git shallow)",
+      "Unknown",
+      "2026/12/03 15:07:02",
+      "(HEAD detached at bdfd04f95)",
+      "bdfd04f951df2520c80ef7229a83e37b1d89d4a2"
+    ],
+    "intent": {
+      "bath_corner": "SE",
+      "sleep_corner": "NW",
+      "kitchen_side": "E",
+      "window_sides": [
+        "N",
+        "W"
+      ],
+      "priority": "sleep_privacy",
+      "reason": "Manual offline solver qualification: SE bath, NW sleeping zone; not local AI output."
+    },
+    "intent_checks": {
+      "bath_corner": true,
+      "sleep_corner": true,
+      "kitchen_side": true,
+      "window_sides": true
+    },
+    "source": "Manual offline qualification intent + deterministic placement",
+    "native_provenance_reopened": true
+  },
+  {
+    "name": "qualification_manual_3",
+    "stage": 3,
+    "status": "FINAL_SCREEN_PASS",
+    "raw_positions_preserved": true,
+    "native_reopened": true,
+    "individual_solids_valid": true,
+    "object_count": 58,
+    "door_void_checks": [
+      {
+        "door": "External",
+        "sampled_wall_void_clear": true
+      },
+      {
+        "door": "Bathroom",
+        "sampled_wall_void_clear": true
+      }
+    ],
+    "freecad_version": [
+      "26",
+      "3",
+      "0",
+      "20261203 (Git shallow)",
+      "Unknown",
+      "2026/12/03 15:07:02",
+      "(HEAD detached at bdfd04f95)",
+      "bdfd04f951df2520c80ef7229a83e37b1d89d4a2"
+    ],
+    "intent": {
+      "bath_corner": "NW",
+      "sleep_corner": "SE",
+      "kitchen_side": "W",
+      "window_sides": [
+        "S",
+        "E"
+      ],
+      "priority": "kitchen_daylight",
+      "reason": "Manual offline solver qualification: NW bath, SE sleeping zone; not local AI output."
+    },
+    "intent_checks": {
+      "bath_corner": true,
+      "sleep_corner": true,
+      "kitchen_side": true,
+      "window_sides": true
+    },
+    "source": "Manual offline qualification intent + deterministic placement",
+    "native_provenance_reopened": true
+  },
+  {
+    "name": "qualification_manual_4",
+    "stage": 3,
+    "status": "FINAL_SCREEN_PASS",
+    "raw_positions_preserved": true,
+    "native_reopened": true,
+    "individual_solids_valid": true,
+    "object_count": 58,
+    "door_void_checks": [
+      {
+        "door": "External",
+        "sampled_wall_void_clear": true
+      },
+      {
+        "door": "Bathroom",
+        "sampled_wall_void_clear": true
+      }
+    ],
+    "freecad_version": [
+      "26",
+      "3",
+      "0",
+      "20261203 (Git shallow)",
+      "Unknown",
+      "2026/12/03 15:07:02",
+      "(HEAD detached at bdfd04f95)",
+      "bdfd04f951df2520c80ef7229a83e37b1d89d4a2"
+    ],
+    "intent": {
+      "bath_corner": "NE",
+      "sleep_corner": "SW",
+      "kitchen_side": "E",
+      "window_sides": [
+        "S",
+        "W"
+      ],
+      "priority": "open_center",
+      "reason": "Manual offline solver qualification: NE bath, SW sleeping zone; not local AI output."
+    },
+    "intent_checks": {
+      "bath_corner": true,
+      "sleep_corner": true,
+      "kitchen_side": true,
+      "window_sides": true
+    },
+    "source": "Manual offline qualification intent + deterministic placement",
+    "native_provenance_reopened": true
+  },
+  {
+    "name": "explore_111",
+    "stage": 3,
+    "status": "FINAL_SCREEN_PASS",
+    "raw_positions_preserved": true,
+    "native_reopened": true,
+    "individual_solids_valid": true,
+    "object_count": 58,
+    "door_void_checks": [
+      {
+        "door": "External",
+        "sampled_wall_void_clear": true
+      },
+      {
+        "door": "Bathroom",
+        "sampled_wall_void_clear": true
+      }
+    ],
+    "freecad_version": [
+      "26",
+      "3",
+      "0",
+      "20261203 (Git shallow)",
+      "Unknown",
+      "2026/12/03 15:07:02",
+      "(HEAD detached at bdfd04f95)",
+      "bdfd04f951df2520c80ef7229a83e37b1d89d4a2"
+    ],
+    "intent": {
+      "bath_corner": "NE",
+      "sleep_corner": "SW",
+      "kitchen_side": "E",
+      "window_sides": [
+        "E",
+        "S"
+      ],
+      "priority": "sleep_privacy",
+      "reason": "Placing the bed in the SW corner maximizes distance from the fixed south entry, ensuring privacy. The NE bath corner avoids conflict with the sleep zone and allows for a compact wet area. The east-facing kitchen benefits from morning light, while the two window walls provide balanced natural illumination and ventilation across the open center."
+    },
+    "intent_checks": {
+      "bath_corner": true,
+      "sleep_corner": true,
+      "kitchen_side": true,
+      "window_sides": true
+    },
+    "source": "Local Ollama design intent + deterministic placement",
+    "native_provenance_reopened": true
+  },
+  {
+    "name": "explore_222",
+    "stage": 3,
+    "status": "FINAL_SCREEN_PASS",
+    "raw_positions_preserved": true,
+    "native_reopened": true,
+    "individual_solids_valid": true,
+    "object_count": 58,
+    "door_void_checks": [
+      {
+        "door": "External",
+        "sampled_wall_void_clear": true
+      },
+      {
+        "door": "Bathroom",
+        "sampled_wall_void_clear": true
+      }
+    ],
+    "freecad_version": [
+      "26",
+      "3",
+      "0",
+      "20261203 (Git shallow)",
+      "Unknown",
+      "2026/12/03 15:07:02",
+      "(HEAD detached at bdfd04f95)",
+      "bdfd04f951df2520c80ef7229a83e37b1d89d4a2"
+    ],
+    "intent": {
+      "bath_corner": "NW",
+      "sleep_corner": "SE",
+      "kitchen_side": "E",
+      "window_sides": [
+        "E",
+        "W"
+      ],
+      "priority": "open_center",
+      "reason": "Perimeter placement of wet and sleep zones maximizes the central circulation and living area. Opposing east-west windows ensure cross-ventilation and balanced daylight for the kitchen and open center, while separating bath and sleep corners preserves acoustic privacy and functional flow from the south entry."
+    },
+    "intent_checks": {
+      "bath_corner": true,
+      "sleep_corner": true,
+      "kitchen_side": true,
+      "window_sides": true
+    },
+    "source": "Local Ollama design intent + deterministic placement",
+    "native_provenance_reopened": true
+  },
+  {
+    "name": "explore_333",
+    "stage": 3,
+    "status": "FINAL_SCREEN_PASS",
+    "raw_positions_preserved": true,
+    "native_reopened": true,
+    "individual_solids_valid": true,
+    "object_count": 58,
+    "door_void_checks": [
+      {
+        "door": "External",
+        "sampled_wall_void_clear": true
+      },
+      {
+        "door": "Bathroom",
+        "sampled_wall_void_clear": true
+      }
+    ],
+    "freecad_version": [
+      "26",
+      "3",
+      "0",
+      "20261203 (Git shallow)",
+      "Unknown",
+      "2026/12/03 15:07:02",
+      "(HEAD detached at bdfd04f95)",
+      "bdfd04f951df2520c80ef7229a83e37b1d89d4a2"
+    ],
+    "intent": {
+      "bath_corner": "NE",
+      "sleep_corner": "SW",
+      "kitchen_side": "S",
+      "window_sides": [
+        "E",
+        "N"
+      ],
+      "priority": "open_center",
+      "reason": "Placing the bath in the NE corner isolates wet zones while keeping the SW sleep area private and away from the entry. Positioning the kitchen on the south wall maximizes natural light for food preparation. Selecting East and North windows ensures cross-ventilation and daylight penetration into the central living zone, supporting the open-center priority by keeping the middle of the footprint unobstructed for circulation and multi-use activities."
+    },
+    "intent_checks": {
+      "bath_corner": true,
+      "sleep_corner": true,
+      "kitchen_side": true,
+      "window_sides": true
+    },
+    "source": "Local Ollama design intent + deterministic placement",
+    "native_provenance_reopened": true
+  },
+  {
+    "name": "confirm_444",
+    "stage": 3,
+    "status": "FINAL_SCREEN_PASS",
+    "raw_positions_preserved": true,
+    "native_reopened": true,
+    "individual_solids_valid": true,
+    "object_count": 58,
+    "door_void_checks": [
+      {
+        "door": "External",
+        "sampled_wall_void_clear": true
+      },
+      {
+        "door": "Bathroom",
+        "sampled_wall_void_clear": true
+      }
+    ],
+    "freecad_version": [
+      "26",
+      "3",
+      "0",
+      "20261203 (Git shallow)",
+      "Unknown",
+      "2026/12/03 15:07:02",
+      "(HEAD detached at bdfd04f95)",
+      "bdfd04f951df2520c80ef7229a83e37b1d89d4a2"
+    ],
+    "intent": {
+      "bath_corner": "NW",
+      "sleep_corner": "SE",
+      "kitchen_side": "S",
+      "window_sides": [
+        "N",
+        "E"
+      ],
+      "priority": "open_center",
+      "reason": "Placing bath and bed in opposite corners maximizes central open space for circulation and living. Kitchen on the south entry wall facilitates workflow, while north and east windows provide balanced daylight without direct heat gain, supporting the open-center layout."
+    },
+    "intent_checks": {
+      "bath_corner": true,
+      "sleep_corner": true,
+      "kitchen_side": true,
+      "window_sides": true
+    },
+    "source": "Local Ollama design intent + deterministic placement",
+    "native_provenance_reopened": true
+  },
+  {
+    "name": "confirm_555",
+    "stage": 3,
+    "status": "FINAL_SCREEN_PASS",
+    "raw_positions_preserved": true,
+    "native_reopened": true,
+    "individual_solids_valid": true,
+    "object_count": 58,
+    "door_void_checks": [
+      {
+        "door": "External",
+        "sampled_wall_void_clear": true
+      },
+      {
+        "door": "Bathroom",
+        "sampled_wall_void_clear": true
+      }
+    ],
+    "freecad_version": [
+      "26",
+      "3",
+      "0",
+      "20261203 (Git shallow)",
+      "Unknown",
+      "2026/12/03 15:07:02",
+      "(HEAD detached at bdfd04f95)",
+      "bdfd04f951df2520c80ef7229a83e37b1d89d4a2"
+    ],
+    "intent": {
+      "bath_corner": "NW",
+      "sleep_corner": "SE",
+      "kitchen_side": "E",
+      "window_sides": [
+        "S",
+        "E"
+      ],
+      "priority": "kitchen_daylight",
+      "reason": "Placing the bath in the NW corner maximizes privacy and isolates wet areas. The SE sleep corner offers a quiet, secure zone away from the entry. The kitchen on the E wall pairs with S and E windows to ensure ample daylight for food preparation, while the open center remains flexible for living and dining."
+    },
+    "intent_checks": {
+      "bath_corner": true,
+      "sleep_corner": true,
+      "kitchen_side": true,
+      "window_sides": true
+    },
+    "source": "Local Ollama design intent + deterministic placement",
+    "native_provenance_reopened": true
+  },
+  {
+    "name": "confirm_666",
+    "stage": 3,
+    "status": "FINAL_SCREEN_PASS",
+    "raw_positions_preserved": true,
+    "native_reopened": true,
+    "individual_solids_valid": true,
+    "object_count": 58,
+    "door_void_checks": [
+      {
+        "door": "External",
+        "sampled_wall_void_clear": true
+      },
+      {
+        "door": "Bathroom",
+        "sampled_wall_void_clear": true
+      }
+    ],
+    "freecad_version": [
+      "26",
+      "3",
+      "0",
+      "20261203 (Git shallow)",
+      "Unknown",
+      "2026/12/03 15:07:02",
+      "(HEAD detached at bdfd04f95)",
+      "bdfd04f951df2520c80ef7229a83e37b1d89d4a2"
+    ],
+    "intent": {
+      "bath_corner": "NE",
+      "sleep_corner": "SW",
+      "kitchen_side": "S",
+      "window_sides": [
+        "W",
+        "N"
+      ],
+      "priority": "sleep_privacy",
+      "reason": "Placing the bed in the SW corner maximizes distance from the south entry for privacy. Bath in NE isolates wet areas. Kitchen on S uses the entry zone. W/N windows provide cross-ventilation and daylight without direct sun glare on the sleep zone."
+    },
+    "intent_checks": {
+      "bath_corner": true,
+      "sleep_corner": true,
+      "kitchen_side": true,
+      "window_sides": true
+    },
+    "source": "Local Ollama design intent + deterministic placement",
+    "native_provenance_reopened": true
+  },
+  {
+    "name": "confirm_777",
+    "stage": 3,
+    "status": "FINAL_SCREEN_PASS",
+    "raw_positions_preserved": true,
+    "native_reopened": true,
+    "individual_solids_valid": true,
+    "object_count": 58,
+    "door_void_checks": [
+      {
+        "door": "External",
+        "sampled_wall_void_clear": true
+      },
+      {
+        "door": "Bathroom",
+        "sampled_wall_void_clear": true
+      }
+    ],
+    "freecad_version": [
+      "26",
+      "3",
+      "0",
+      "20261203 (Git shallow)",
+      "Unknown",
+      "2026/12/03 15:07:02",
+      "(HEAD detached at bdfd04f95)",
+      "bdfd04f951df2520c80ef7229a83e37b1d89d4a2"
+    ],
+    "intent": {
+      "bath_corner": "NE",
+      "sleep_corner": "SW",
+      "kitchen_side": "N",
+      "window_sides": [
+        "N",
+        "E"
+      ],
+      "priority": "open_center",
+      "reason": "Placing the bath and bed in opposite corners (NE/SW) maximizes the central circulation zone and ensures clear 600mm routes. The north kitchen aligns with the north window for daylight, while the east window supports the open center. This layout prioritizes spatial flow and distinct functional zones within the 6x8m footprint."
+    },
+    "intent_checks": {
+      "bath_corner": true,
+      "sleep_corner": true,
+      "kitchen_side": true,
+      "window_sides": true
+    },
+    "source": "Local Ollama design intent + deterministic placement",
+    "native_provenance_reopened": true
+  },
+  {
+    "name": "confirm_888",
+    "stage": 3,
+    "status": "FINAL_SCREEN_PASS",
+    "raw_positions_preserved": true,
+    "native_reopened": true,
+    "individual_solids_valid": true,
+    "object_count": 58,
+    "door_void_checks": [
+      {
+        "door": "External",
+        "sampled_wall_void_clear": true
+      },
+      {
+        "door": "Bathroom",
+        "sampled_wall_void_clear": true
+      }
+    ],
+    "freecad_version": [
+      "26",
+      "3",
+      "0",
+      "20261203 (Git shallow)",
+      "Unknown",
+      "2026/12/03 15:07:02",
+      "(HEAD detached at bdfd04f95)",
+      "bdfd04f951df2520c80ef7229a83e37b1d89d4a2"
+    ],
+    "intent": {
+      "bath_corner": "NW",
+      "sleep_corner": "SE",
+      "kitchen_side": "S",
+      "window_sides": [
+        "E",
+        "W"
+      ],
+      "priority": "sleep_privacy",
+      "reason": "Placing the bath in the NW corner isolates wet zones and plumbing stacks. The SE sleep corner maximizes distance from the south entry, enhancing acoustic and visual privacy for rest. The kitchen on the south wall anchors the entry zone, while east and west windows provide balanced cross-ventilation and daylight without compromising the private bedroom quadrant."
+    },
+    "intent_checks": {
+      "bath_corner": true,
+      "sleep_corner": true,
+      "kitchen_side": true,
+      "window_sides": true
+    },
+    "source": "Local Ollama design intent + deterministic placement",
+    "native_provenance_reopened": true
+  }
+]

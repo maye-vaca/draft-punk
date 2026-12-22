@@ -50,6 +50,14 @@ separate mocked offline tests and current-tree fingerprint verification from
 explicit live phases. Historical hashes are retained, not rewritten to claim
 that migrated LF-normalized sources reproduce the recorded experiment.
 
+## Representative CAD and historical evidence
+
+The [curated export/evidence guide](solver_trial/EVIDENCE.md) covers the saved
+confirm_555 native model, actual-model PDF/PNG, historical local-intent
+comparison sheet, reports and scoped deterministic replay. Export helpers
+require explicit separate output locations. Historical native checks are
+preserved, not rerun or presented as new FreeCAD validation after migration.
+
 ## Original CAD reproduction
 
 Keep `studio_trial.FCMacro` beside `studio_trial.py`. Copy this example to a
@@ -75,7 +83,7 @@ Its listed generated CAD/PDF/image outputs, `verification.json`,
 in this source-only baseline; the report's PDF-verification command cannot
 be run from this subset.
 
-Standalone export pipelines, archived responses, generated
-results, binary artifacts, caches and model weights are deliberately excluded.
-The offline unit tests do not
+Full raw-response archives, most native outputs, caches and model weights
+remain excluded. The included representative binary artifacts and historical
+reports are explicitly scoped in the evidence guide. The offline unit tests do not
 run or revalidate FreeCAD generation, exports or independent OCC checks.

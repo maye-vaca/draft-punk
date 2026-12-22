@@ -1,0 +1,191 @@
+{
+  "scope": "Curated repository slice, not the full historical bundle",
+  "files": {
+    "guardrail_trial/build_cad.py": {
+      "sha256": "2dd4d6ae329aa14d3d05904d9667dc172ecfe803edac33e3658c79570fb4d425",
+      "source_path": "guardrail_trial\\build_cad.py",
+      "source_sha256": "654236c0ed798ad4ffc997f20bc565749efa9fb50e83be8d8e706e79f30f6e79",
+      "adaptation": "LF plus repository-scoped adapter"
+    },
+    "solver_trial/export_cad.py": {
+      "sha256": "fc72a2f4b8d92c3932f0c78080ce048003961424b94ff9599fe7fb7a982ddab0",
+      "source_path": "solver_trial\\export_cad.py",
+      "source_sha256": "35d8ee20e07a12cfbf1fd752bbb333d02f941dea3efe95610d94050c04888262",
+      "adaptation": "LF plus repository-scoped adapter"
+    },
+    "solver_trial/verify_native.py": {
+      "sha256": "37d7a074a5fe4c8abca5bd6be53b232a486fb92465d017ccfc54f576ee8c2808",
+      "source_path": "solver_trial\\verify_native.py",
+      "source_sha256": "fa31cc75c29b990507449c5061674ac58d1902df073b1d2253b7c06610efd2dc",
+      "adaptation": "LF plus repository-scoped adapter"
+    },
+    "solver_trial/draw_plans.py": {
+      "sha256": "b611a5f4a6dc069466b909a29498cca12557e9dbf97f60d14b7724a5c7cee8e5",
+      "source_path": "solver_trial\\draw_plans.py",
+      "source_sha256": "73252aea4463bd2b717bde04772e150ddd7caa79976933f495adde100dca71c8",
+      "adaptation": "LF plus repository-scoped adapter"
+    },
+    "solver_trial/summarize_results.py": {
+      "sha256": "7fbc9d42abea248704a3d57b7243ba2b89b2accc8e3d1a30fe76b3791bade860",
+      "source_path": "solver_trial\\summarize_results.py",
+      "source_sha256": "1be423888dba26f730719838e3d52ca1d4e40d7102632348f7ef675c0a77e46b",
+      "adaptation": "LF plus repository-scoped adapter"
+    },
+    "solver_trial/verify_evidence.py": {
+      "sha256": "83dcaecfaf9ef56391076a08195eda2566bb29739c7a329e644ba4f4e2e66af4",
+      "source_path": "solver_trial\\verify_evidence.py",
+      "source_sha256": "676bbb15ec6c4ab048414c77eb02e45619fa34603db14da9a61d3f53e2716ac0",
+      "adaptation": "LF plus repository-scoped adapter"
+    },
+    "solver_trial/solver_report.md": {
+      "sha256": "4bb8761a9284a154fb349d2d1cf5f32770ed839dab78db1c7bad1aa086944d5e",
+      "source_path": "solver_trial\\solver_report.md",
+      "source_sha256": "e65aeebb6b6d5578b880c45553fc573fb007e6825ca34ea302a7b9b9fe82a687",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/local_ai_design_plan.md": {
+      "sha256": "54b43813d8660176cc8eb1112a4c999947972a10a181a7c5edebdebce64ee6a0",
+      "source_path": "solver_trial\\local_ai_design_plan.md",
+      "source_sha256": "55470ee5e0c47695ace32797363bb5095670bcff9b02ed0836b8a6a27c727aa9",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/results.json": {
+      "sha256": "c338ac250408c1bf0818952e13c4c46fef7ac93395d31839b916ee9cbd092eb4",
+      "source_path": "solver_trial\\results.json",
+      "source_sha256": "653f6172cc646a96ba87c3a05d1e2dfad097a0e2c16a1645d59b00432d3190ab",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/results.csv": {
+      "sha256": "2a886930b37f9bbcd49b84ce208cf8b468e871858ae643fee265ba030999ac53",
+      "source_path": "solver_trial\\results.csv",
+      "source_sha256": "ba26dc3caf464513c428f61858c6a797f2d789e3690a940e0ff53746e0e03f87",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/visual_review.json": {
+      "sha256": "c9e3a861cc933585d7f98bb63d41fbdceea83550ddcc38f02b4f4504daa54a04",
+      "source_path": "solver_trial\\visual_review.json",
+      "source_sha256": "34b9503226246df851b703103c712afe295221f03a40191112620a7f5646c012",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/solver_plans.png": {
+      "sha256": "01337639b870a25bc6d2e4bb7098da7281cd810c3627c512516f243c722247ba",
+      "source_path": "solver_trial\\solver_plans.png",
+      "source_sha256": "01337639b870a25bc6d2e4bb7098da7281cd810c3627c512516f243c722247ba",
+      "adaptation": "Byte-identical"
+    },
+    "solver_trial/historical_manifest.json": {
+      "sha256": "77a781217e1d2e675e71efe61e30cd45fc0a79c20c4f30f2dd5e1b4aebb04904",
+      "source_path": "solver_trial\\manifest.json",
+      "source_sha256": "7ee6e40df403b1ed774212783216191feceb8ca4077ec4de6f2247dcfb034a78",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/renders/cad_verification.json": {
+      "sha256": "80f9d55bc10e45d9a31545bfa673f7fa2e11b55d82f0f64d06e42028ef60e5c7",
+      "source_path": "solver_trial\\renders\\cad_verification.json",
+      "source_sha256": "d34ee6705e95f766de9aab6d3f4a9c7673ed03bc0a885a4bec872bcd8a53cfdc",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/renders/occ_verification.json": {
+      "sha256": "57aafd46946a0b0e7de7a58749452332ab60daca1cf9bd498ad5f247844d8897",
+      "source_path": "solver_trial\\renders\\occ_verification.json",
+      "source_sha256": "4862a55f6d37fec6d9c01c1444d425d7a99b1e28ed6230d1e671b5d812de1334",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/renders/pdf_verification.json": {
+      "sha256": "960867151b8b8c714be1a4bc2336f3a473efb001b8ed425885796eb4a12d70fd",
+      "source_path": "solver_trial\\renders\\pdf_verification.json",
+      "source_sha256": "5eb11b3a11488e2164ad1607ed08f7a329581fda8ac46cb26af0edd686e55913",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/renders/confirm_555.FCStd": {
+      "sha256": "fefb5ffb98caa6b4c1815034940b6724739c2c50e62c397c2c9957150a1cf132",
+      "source_path": "solver_trial\\renders\\confirm_555.FCStd",
+      "source_sha256": "fefb5ffb98caa6b4c1815034940b6724739c2c50e62c397c2c9957150a1cf132",
+      "adaptation": "Byte-identical"
+    },
+    "solver_trial/renders/confirm_555.pdf": {
+      "sha256": "e76fd6a36639881fb6619018fe081d3c0d4ba85d8c6122c663f2cbe91f061ea8",
+      "source_path": "solver_trial\\renders\\confirm_555.pdf",
+      "source_sha256": "e76fd6a36639881fb6619018fe081d3c0d4ba85d8c6122c663f2cbe91f061ea8",
+      "adaptation": "Byte-identical"
+    },
+    "solver_trial/renders/confirm_555.png": {
+      "sha256": "9b31bd42c373d1c813ffecb4648aac38e4bba7a839254375c3cf5076e3cd0311",
+      "source_path": "solver_trial\\renders\\confirm_555.png",
+      "source_sha256": "9b31bd42c373d1c813ffecb4648aac38e4bba7a839254375c3cf5076e3cd0311",
+      "adaptation": "Byte-identical"
+    },
+    "solver_trial/renders/confirm_555.geometry.json": {
+      "sha256": "32c6e1edca106587460dc4d29d0dccab126b5e35ac4d72dcb4e494899b2ca577",
+      "source_path": "solver_trial\\renders\\confirm_555.geometry.json",
+      "source_sha256": "32c6e1edca106587460dc4d29d0dccab126b5e35ac4d72dcb4e494899b2ca577",
+      "adaptation": "Byte-identical"
+    },
+    "solver_trial/renders/confirm_555.layout.json": {
+      "sha256": "959985571f73b5f9f4120937d7d1e267cc4c5cdaeafaf12bf1681ab00b986672",
+      "source_path": "solver_trial\\renders\\confirm_555.layout.json",
+      "source_sha256": "763c5c026feec98e4a618d0e0d31a5f3b2f960f127df3a633ccb411c9e11e6bf",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/renders/confirm_555.check.json": {
+      "sha256": "60ad0e481849ee88675cc33dcfb87eb4c14844943a55e2ebe81b932cf6349767",
+      "source_path": "solver_trial\\renders\\confirm_555.check.json",
+      "source_sha256": "59857ccf8e8bd6a7ea6637d7510e074c8a43192d8e4a59f985f9ebd105d2c39b",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/evidence/confirm/555/intent.json": {
+      "sha256": "5fe24ab47054bde13194f22b00318d3ee3f7292914f267fef278dd99a006d22f",
+      "source_path": "solver_trial\\confirm\\555\\intent.json",
+      "source_sha256": "02e26498683231fb773db549cdcd485ad1dad0af92f21280226f9281e2f30335",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/evidence/confirm/555/placement.json": {
+      "sha256": "9dc71289b2ca63e681b19dfd800107a28ea46e64c4345d31958d56f18d779812",
+      "source_path": "solver_trial\\confirm\\555\\placement.json",
+      "source_sha256": "b958fc00232597a5a759155bfdf662175e23670ec8814218da95b00438e16333",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/evidence/confirm/555/layout.json": {
+      "sha256": "959985571f73b5f9f4120937d7d1e267cc4c5cdaeafaf12bf1681ab00b986672",
+      "source_path": "solver_trial\\confirm\\555\\layout.json",
+      "source_sha256": "763c5c026feec98e4a618d0e0d31a5f3b2f960f127df3a633ccb411c9e11e6bf",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/evidence/confirm/555/check.json": {
+      "sha256": "60ad0e481849ee88675cc33dcfb87eb4c14844943a55e2ebe81b932cf6349767",
+      "source_path": "solver_trial\\confirm\\555\\check.json",
+      "source_sha256": "59857ccf8e8bd6a7ea6637d7510e074c8a43192d8e4a59f985f9ebd105d2c39b",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/evidence/confirm/555/intent_checks.json": {
+      "sha256": "4f58b05d63338fdc50530031e9ed284be6abdc7483bf5c76d5790dd3d3c4464e",
+      "source_path": "solver_trial\\confirm\\555\\intent_checks.json",
+      "source_sha256": "7eb1d5436f4871c48c52e0d5cf2225addfb4c98519117a4501c9c80861547550",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/evidence/confirm/555/result.json": {
+      "sha256": "865565bafe5d250a8622d2d5e3a95c0bb5b777fb0bcdad6794ce21ca5b6a72d4",
+      "source_path": "solver_trial\\confirm\\555\\result.json",
+      "source_sha256": "2ed1a6e366a00f0d15790a88adea6c9e13d531073e4c3721f3d20a5800b88805",
+      "adaptation": "CRLF-to-LF only"
+    },
+    "solver_trial/EVIDENCE.md": {
+      "sha256": "e4e9c35e84463d34b4f79e8bcfd343b326356d5aeb5fdd9e55fbf8fd1b8e006c",
+      "source_path": null,
+      "source_sha256": null,
+      "adaptation": "New repository documentation or test"
+    },
+    "solver_trial/test_evidence.py": {
+      "sha256": "f2912d1fbd6c361159e1e248dc3d76248a3a9a0d809089b5caaf4169a03f8dab",
+      "source_path": null,
+      "source_sha256": null,
+      "adaptation": "New repository documentation or test"
+    },
+    "solver_trial/renders/.gitattributes": {
+      "sha256": "e8a6f0563c6be54a6c52e6fb644240b41f47ed8e1dafb3a46d8a19e7c978d59f",
+      "source_path": null,
+      "source_sha256": null,
+      "adaptation": "Mark preserved PDF and native CAD artifacts as binary for Git"
+    }
+  }
+}
