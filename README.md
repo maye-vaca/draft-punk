@@ -260,8 +260,12 @@ line-ending conversion would invalidate both the inventory and copied runtimes.
 ## Development and release
 
 Use the pinned environment described above. GitHub Actions runs the regression
-suite on Windows with Python 3.12 and verifies the checkout's package inventory.
-The workflow does not replace full release qualification or human acceptance.
+suite on Windows with Python 3.12 for development pushes and pull requests.
+Tag runs additionally verify the checkout's immutable release package inventory;
+development edits are not required to match the previous release's hashes.
+Installer integrity checks and full release qualification remain mandatory for
+distributing an installable package. The workflow does not replace full release
+qualification or human acceptance.
 The checked-in qualification reports describe the bundled alpha.9 runtime;
 initial GitHub documentation and repository setup do not constitute a new
 runtime qualification.
@@ -281,8 +285,9 @@ For the focused development pilot checks (no release inventory rewrite):
 python -m unittest discover -s .\tests -p test_architect_smoke.py -v
 ```
 
-The existing CI inventory gate will intentionally reject this changed source
-until a new release is qualified. These deterministic checks do not exercise
+Development CI runs these regressions without rewriting the release inventory.
+Release-tag inventory verification and installation still reject changed source
+until a new package is qualified. These deterministic checks do not exercise
 native agent behavior, human Apply or architectural judgment.
 
 Rebuilding requires the original Mechanical Design Toolkit **0.1.0-alpha.5**

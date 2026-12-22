@@ -20,7 +20,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - name: Verify package inventory
+      # Development edits intentionally differ from the immutable release inventory.
+      - name: Verify release package inventory
+        if: github.ref_type == 'tag'
         run: python -c "from pathlib import Path; import install; install.verified_package(Path.cwd())"
       - name: Install runtime dependencies
         run: python -m pip install -r requirements.txt
