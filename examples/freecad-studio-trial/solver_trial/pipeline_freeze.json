@@ -1,0 +1,25 @@
+{
+  "sha256": {
+    "placement.py": "badb8c4f3ddd18d69a1fced2c7b08da42e56599f9c21c39a9341485e4f967a16",
+    "design_brief.txt": "46fd8f02e71f1c3ae7d4d167ea80fa26b934be8ae8710eee3325e5b779bd12b7",
+    "run_experiment.py": "8cb919a604b33cd53f12317ede582834be33a91b6ea7f31d47c224ac3dbe8875",
+    "protocol.md": "3d3edf517498ff17813f6de7c3f17bd2c7fd2dbcca52c7d43343559b695a7639",
+    "test_placement.py": "b0c0ecfa047c2330bf05887d33f8506efcd53432e222f53b7adc0464874177e7",
+    "test_experiment.py": "4fd11a7b015eebdd9a9273240d100c0f750b0b42d892473aa16763268f95476a",
+    "previous/checker.py": "8ec42fbf56d6928d776804e7e9c7e9546b1b8140c26196bdaed0e1be101e0c0b",
+    "previous/build_cad.py": "654236c0ed798ad4ffc997f20bc565749efa9fb50e83be8d8e706e79f30f6e79",
+    "previous/draw_plans.py": "85d954093c87e49334b73136f7780f6f749cdebe180ac0335057ae57d94e8bbb"
+  },
+  "epoch": 1797977182.6102493,
+  "model": "qwen3.8:27b",
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "endpoint": "http://127.0.0.1:11434",
+  "options": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 20,
+    "num_ctx": 4096,
+    "num_predict": 500,
+    "num_thread": 4
+  }
+}

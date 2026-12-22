@@ -1,0 +1,14 @@
+{
+  "stage": 3,
+  "hard_pass": true,
+  "guardrail_pass": true,
+  "feasible": true,
+  "violations": [],
+  "measurements": {
+    "bath_clear_mm": [
+      2400,
+      2600
+    ],
+    "reachable_grid_cells": 2029
+  }
+}

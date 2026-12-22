@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "purpose": "Repository compatibility snapshot; not inference evidence",
+  "sha256": {
+    "placement.py": "76559d0a220a17d6cf8c17a8e4dfc2fe3d0c45c6801c103305a7c268db9fbed5",
+    "design_brief.txt": "033576972aaec88b7198b89d16fe0a89aad1f5ca66e9cdd72d3ee2f64f090f64",
+    "run_experiment.py": "fb339d3bc1fa081bd0024897f2d78900d67f56e9ccd56337117f1e91d57b1f2e",
+    "protocol.md": "698446de62737b8eb9be6aa6a9a3ae1b502efe32be4d1325349e01da178ca3a9",
+    "test_placement.py": "c549f46cffb9b0b4aa057706e65511d398932e09454de01bdf3a188dd121ae4c",
+    "test_experiment.py": "7e415fd6b189d07049aa37260f0bd3635d0ee679b2e5790f2e4584368ba9ddfe",
+    "previous/checker.py": "4884f97714a238be384447fa0cc0179dd97658e1069f6191d3a258785fca5812"
+  },
+  "historical_freeze_sha256": "5bdbe5ce3e989721646a922957011747697ba9dc579adff2c8f8f513f598d20e",
+  "model": "qwen3.8:27b",
+  "digest": "aaee06c39dcf2437cde036998d960e1fc1494b8191be7cc9657d01e509097813",
+  "endpoint": "http://127.0.0.1:11434",
+  "options": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 20,
+    "num_ctx": 4096,
+    "num_predict": 500,
+    "num_thread": 4
+  }
+}

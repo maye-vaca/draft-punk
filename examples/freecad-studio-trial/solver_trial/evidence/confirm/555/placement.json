@@ -1,0 +1,163 @@
+{
+  "intent": {
+    "bath_corner": "NW",
+    "sleep_corner": "SE",
+    "kitchen_side": "E",
+    "window_sides": [
+      "S",
+      "E"
+    ],
+    "priority": "kitchen_daylight",
+    "reason": "Placing the bath in the NW corner maximizes privacy and isolates wet areas. The SE sleep corner offers a quiet, secure zone away from the entry. The kitchen on the E wall pairs with S and E windows to ensure ample daylight for food preparation, while the open center remains flexible for living and dining."
+  },
+  "layout": {
+    "rationale": "Placing the bath in the NW corner maximizes privacy and isolates wet areas. The SE sleep corner offers a quiet, secure zone away from the entry. The kitchen on the E wall pairs with S and E windows to ensure ample daylight for food preparation, while the open center remains flexible for living and dining.",
+    "bathroom": {
+      "x": 200,
+      "y": 5000,
+      "w": 2600,
+      "d": 2800
+    },
+    "entry": {
+      "side": "S",
+      "offset": 650,
+      "hinge": "low"
+    },
+    "bath_door": {
+      "side": "E",
+      "offset": 800,
+      "hinge": "low"
+    },
+    "windows": [
+      {
+        "id": "w1",
+        "side": "S",
+        "offset": 2200,
+        "width": 1600
+      },
+      {
+        "id": "w2",
+        "side": "E",
+        "offset": 3200,
+        "width": 1600
+      }
+    ],
+    "items": [
+      {
+        "id": "bed",
+        "x": 2000,
+        "y": 200,
+        "w": 2000,
+        "d": 1400,
+        "front": "E"
+      },
+      {
+        "id": "fridge",
+        "x": 2800,
+        "y": 7200,
+        "w": 600,
+        "d": 600,
+        "front": "E"
+      },
+      {
+        "id": "kitchen",
+        "x": 5200,
+        "y": 2800,
+        "w": 600,
+        "d": 2300,
+        "front": "W"
+      },
+      {
+        "id": "shower",
+        "x": 300,
+        "y": 5900,
+        "w": 1000,
+        "d": 1000,
+        "front": "E"
+      },
+      {
+        "id": "sofa",
+        "x": 200,
+        "y": 1200,
+        "w": 850,
+        "d": 2000,
+        "front": "E"
+      },
+      {
+        "id": "table",
+        "x": 2400,
+        "y": 4000,
+        "w": 900,
+        "d": 900,
+        "front": "E"
+      },
+      {
+        "id": "toilet",
+        "x": 300,
+        "y": 5300,
+        "w": 700,
+        "d": 450,
+        "front": "E"
+      },
+      {
+        "id": "vanity",
+        "x": 300,
+        "y": 6900,
+        "w": 500,
+        "d": 800,
+        "front": "E"
+      },
+      {
+        "id": "wardrobe",
+        "x": 200,
+        "y": 3200,
+        "w": 600,
+        "d": 1600,
+        "front": "E"
+      }
+    ]
+  },
+  "check": {
+    "stage": 3,
+    "hard_pass": true,
+    "guardrail_pass": true,
+    "feasible": true,
+    "violations": [],
+    "measurements": {
+      "bath_clear_mm": [
+        2400,
+        2600
+      ],
+      "reachable_grid_cells": 2029
+    }
+  },
+  "stats": {
+    "nodes": 10,
+    "full_checks": 1,
+    "envelopes": 1,
+    "candidate_counts": [
+      {
+        "bed": 137,
+        "fridge": 233,
+        "kitchen": 28,
+        "shower": 44,
+        "sofa": 192,
+        "table": 665,
+        "toilet": 32,
+        "vanity": 70,
+        "wardrobe": 213
+      }
+    ],
+    "route_prunes": 0,
+    "rejection_codes": {},
+    "stop": "screen_pass",
+    "elapsed_seconds": 0.625
+  },
+  "intent_checks": {
+    "bath_corner": true,
+    "sleep_corner": true,
+    "kitchen_side": true,
+    "window_sides": true
+  },
+  "solver_sha256": "badb8c4f3ddd18d69a1fced2c7b08da42e56599f9c21c39a9341485e4f967a16"
+}

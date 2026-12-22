@@ -1,0 +1,11 @@
+{
+  "seed": 555,
+  "status": "screen_pass",
+  "raw_intent_valid": true,
+  "screen_pass": true,
+  "output_tokens": 100,
+  "inference_seconds": 5.328,
+  "prompt_tokens": 373,
+  "done_reason": "stop",
+  "solver_seconds": 0.625
+}

@@ -1,0 +1,8 @@
+{
+  "bath_corner": "SE",
+  "sleep_corner": "NW",
+  "kitchen_side": "E",
+  "window_sides": ["N", "W"],
+  "priority": "open_center",
+  "reason": "Offline solver qualification input, not local-model inference: separate sleeping and bathroom corners with perimeter kitchen."
+}

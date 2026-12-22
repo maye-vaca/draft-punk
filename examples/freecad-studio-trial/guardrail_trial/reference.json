@@ -1,0 +1,18 @@
+{
+  "rationale": "Hand-checked checker qualification reference, never supplied to local inference.",
+  "bathroom": {"x":3600,"y":200,"w":2200,"d":2600},
+  "entry": {"side":"S","offset":650,"hinge":"low"},
+  "bath_door": {"side":"W","offset":1100,"hinge":"high"},
+  "windows":[{"id":"w1","side":"N","offset":2200,"width":2400},{"id":"w2","side":"W","offset":4500,"width":1800}],
+  "items":[
+    {"id":"bed","x":400,"y":5600,"w":1400,"d":2000,"front":"E"},
+    {"id":"sofa","x":400,"y":3500,"w":2000,"d":850,"front":"S"},
+    {"id":"table","x":3000,"y":4400,"w":900,"d":900,"front":"S"},
+    {"id":"kitchen","x":5200,"y":3300,"w":600,"d":2300,"front":"W"},
+    {"id":"fridge","x":5200,"y":5700,"w":600,"d":600,"front":"W"},
+    {"id":"wardrobe","x":200,"y":1800,"w":1600,"d":600,"front":"N"},
+    {"id":"shower","x":4700,"y":1700,"w":1000,"d":1000,"front":"S"},
+    {"id":"toilet","x":3800,"y":400,"w":450,"d":700,"front":"N"},
+    {"id":"vanity","x":4800,"y":400,"w":800,"d":500,"front":"N"}
+  ]
+}

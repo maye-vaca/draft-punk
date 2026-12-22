@@ -1,0 +1,11 @@
+{
+  "bath_corner": "NW",
+  "sleep_corner": "SE",
+  "kitchen_side": "E",
+  "window_sides": [
+    "S",
+    "E"
+  ],
+  "priority": "kitchen_daylight",
+  "reason": "Placing the bath in the NW corner maximizes privacy and isolates wet areas. The SE sleep corner offers a quiet, secure zone away from the entry. The kitchen on the E wall pairs with S and E windows to ensure ample daylight for food preparation, while the open center remains flexible for living and dining."
+}

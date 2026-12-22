@@ -1,0 +1,9 @@
+Choose a conceptual studio-apartment DESIGN INTENT, not coordinates or code.
+The deterministic geometry solver, not you, will position every wall, opening, fixture and furnishing.
+Footprint6000x8000mm outside, exterior walls200mm. One enclosed bathroom, kitchenette/fridge, bed1400x2000, sofa, table, wardrobe, shower/toilet/vanity. The independent geometry screen checks exact sizes, containment, front working space, door swings and sampled600mm routes. This is not building-code certification.
+Choose meaningful priorities for this small home. Return EXACTLY one JSON object with these fields:
+{"bath_corner":"SW|SE|NW|NE","sleep_corner":"SW|SE|NW|NE","kitchen_side":"S|N|W|E","window_sides":["S|N|W|E","S|N|W|E"],"priority":"open_center|sleep_privacy|kitchen_daylight","reason":"brief design rationale"}
+Use actual enum values, not the | alternatives. Bath and sleep corners MUST differ. Window sides must be two distinct exterior sides.
+Hard choices: bath corner, bed-center quadrant, kitchen against your selected exterior wall, two selected window walls. Solver may reject infeasible choices rather than silently substitute them.
+priority chooses deterministic candidate ranking: open_center favors perimeter placement; sleep_privacy ranks beds farther from the fixed south entry; kitchen_daylight ranks kitchens nearer the selected window centers. These are search preferences, NOT proven global optima or daylight/privacy analysis.
+No exact room coordinates, fixed apartment solution, scripts, extra keys or commentary. reason must be 1..500 characters.
