@@ -70,7 +70,72 @@ the unchanged CLI also exits normally for a search that finds no layout.
 The solver hash reflects the LF-normalized source in this checkout, not the
 original session's source bytes.
 
-## Limits
+## Local-intent runner and offline pipeline verification
+
+The migrated `run_experiment.py` keeps the historical single-response intent
+validation, bounded placement, evidence recording and no-retry behavior.
+`design_brief.txt` is the original constrained prompt, normalized to LF.
+The runner reuses the adjacent placement module and sibling checker.
+
+Run the mocked runner tests together with the placement tests, then verify the
+repository fingerprint without contacting any model service:
+
+```powershell
+python -B -m unittest discover -s .\examples\freecad-studio-trial\solver_trial -p "test_*.py" -v
+python -B .\examples\freecad-studio-trial\solver_trial\run_experiment.py verify
+```
+
+The runner tests inject fake transport/placement functions. They check invalid
+intent, transport failure, failed placement without a reference fallback, and
+offline fingerprint enforcement. They are not inference trials.
+
+### Historical freeze versus this checkout
+
+`protocol.md` and `pipeline_freeze.json` retain their historical content with
+only CRLF-to-LF normalization. The protocol describes the original experiment,
+including native/export/review requirements, not new results from this checkout.
+The JSON's recorded hashes, epoch, model digest and settings are unchanged.
+Those source hashes were computed before LF normalization and repository
+adaptation. They do not authenticate the migrated source tree, and this subset
+does not include the historical native/export dependencies or raw evidence.
+
+`current_tree_freeze.json` is a separate operational fingerprint for this
+repository slice, explicitly **not inference evidence**. It covers the
+migrated runner, solver, prompt, historical protocol, solver/runner tests,
+sibling checker, historical-freeze file bytes and configured model/settings.
+It excludes omitted native/export scripts. The runner now checks this
+fingerprint before either offline verification or a live phase; it never
+rewrites the historical freeze or silently creates/replaces a fingerprint.
+The test and runner changes are repository-compatibility changes, not merely
+line-ending normalization, and invalidate historical runner/test hashes.
+Any deliberate pipeline change needs a separately reviewed fingerprint update;
+a verification failure must not be bypassed to claim historical replay.
+
+`verify_evidence.py` is intentionally deferred: its native/PDF/OCC assertions,
+historical manifests and result-count checks cannot run against this source
+subset. The offline commands above verify current-tree integrity and focused
+behavior, not historical requests, model provenance or final CAD results.
+
+### Live phases are explicit, not part of offline verification
+
+The CLI also retains `explore` and `confirm`. **Do not run either as a test**:
+they contact the configured loopback Ollama service and create phase folders
+and raw evidence beside the source. They require separate authorization and
+shared-service coordination. The endpoint remains `http://127.0.0.1:11434`;
+the model is `qwen3.8:27b` with the exact digest in the historical freeze.
+There is no model installation, cloud fallback or automatic retry.
+
+Exploration uses seeds 111/222/333; confirmation uses 444/555/666/777/888.
+The retained settings and budgets are documented in the historical protocol:
+4000 accumulated output tokens, 600 seconds accumulated active phase time,
+120-second request timeout and the existing per-solve budgets. Readiness calls
+and an in-flight request/primitive can exceed nominal phase time limits.
+Confirmation additionally requires an exploratory summary, native-reopen
+evidence and accepted visual-review names. Those artifacts are not included
+here, so confirmation is not runnable from this subset alone. Existing phase
+folders are not overwritten. No new live run or historical success is claimed.
+
+## Placement limits
 
 This is first-feasible finite-domain search: three corner-bath envelope sizes,
 selected south-entry offsets, perimeter-aligned furniture and a coarse table
@@ -82,6 +147,5 @@ Acceptance uses the unchanged checker and separate intent checks. Solver and
 checker share geometric primitives, so they are not independent correctness
 proofs. The 600 mm disk/100 mm grid circulation screen remains approximate.
 A pass is not evidence of code compliance, accessibility, daylight, privacy
-or a fully furnished, comfortable design. Inference runners, raw requests,
-experiment freezes/results and native CAD/export pipelines are not included
-in this slice.
+or a fully furnished, comfortable design. Raw requests, experiment results
+and native CAD/export pipelines are not included in this slice.

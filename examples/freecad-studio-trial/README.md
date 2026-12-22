@@ -1,4 +1,4 @@
-# FreeCAD studio trial: baseline, checker and placement
+# FreeCAD studio trial: baseline, checker and local-intent pipeline
 
 This example preserves the original studio trial source, historical report and
 standalone geometric checker with CRLF line endings normalized to LF; all other
@@ -42,6 +42,14 @@ The included intent is a manually specified qualification fixture, not model
 inference. Placement is separate from the original CAD macro; it does not
 update that macro or generate native CAD/export artifacts.
 
+## Local-intent pipeline verification
+
+The solver folder also includes the bounded local-intent runner, original
+prompt/protocol and historical freeze. Its [pipeline instructions](solver_trial/README.md#local-intent-runner-and-offline-pipeline-verification)
+separate mocked offline tests and current-tree fingerprint verification from
+explicit live phases. Historical hashes are retained, not rewritten to claim
+that migrated LF-normalized sources reproduce the recorded experiment.
+
 ## Original CAD reproduction
 
 Keep `studio_trial.FCMacro` beside `studio_trial.py`. Copy this example to a
@@ -67,7 +75,7 @@ Its listed generated CAD/PDF/image outputs, `verification.json`,
 in this source-only baseline; the report's PDF-verification command cannot
 be run from this subset.
 
-Inference runners, standalone export pipelines, archived responses, generated
+Standalone export pipelines, archived responses, generated
 results, binary artifacts, caches and model weights are deliberately excluded.
 The offline unit tests do not
 run or revalidate FreeCAD generation, exports or independent OCC checks.
