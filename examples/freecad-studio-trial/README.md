@@ -1,4 +1,4 @@
-# FreeCAD studio trial: baseline and checker
+# FreeCAD studio trial: baseline, checker and placement
 
 This example preserves the original studio trial source, historical report and
 standalone geometric checker with CRLF line endings normalized to LF; all other
@@ -28,6 +28,20 @@ geometry and malformed coordinates. Route checks use a 600 mm disk on a
 100 mm grid with midpoint edge checks; they are a finite-grid screen, not an
 exact continuous-path proof or an accessibility/egress certification.
 
+## Deterministic placement
+
+The [solver example and intent contract](solver_trial/README.md) add bounded
+coordinate placement using the sibling checker without duplicating it.
+Run its focused offline tests from the repository root:
+
+```powershell
+python -B -m unittest discover -s .\examples\freecad-studio-trial\solver_trial -p test_placement.py -v
+```
+
+The included intent is a manually specified qualification fixture, not model
+inference. Placement is separate from the original CAD macro; it does not
+update that macro or generate native CAD/export artifacts.
+
 ## Original CAD reproduction
 
 Keep `studio_trial.FCMacro` beside `studio_trial.py`. Copy this example to a
@@ -53,7 +67,7 @@ Its listed generated CAD/PDF/image outputs, `verification.json`,
 in this source-only baseline; the report's PDF-verification command cannot
 be run from this subset.
 
-Placement solvers, intent workflows, inference runners, standalone export
-pipelines, archived responses, generated results, binary artifacts, caches
-and model weights are deliberately excluded. The offline unit tests do not
+Inference runners, standalone export pipelines, archived responses, generated
+results, binary artifacts, caches and model weights are deliberately excluded.
+The offline unit tests do not
 run or revalidate FreeCAD generation, exports or independent OCC checks.
