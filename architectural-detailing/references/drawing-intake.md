@@ -4,6 +4,13 @@ Establish the next deliverable from the user's request. If the user asks only
 to mark an existing detail, do not redesign the support or produce a whole new
 sheet. If a separate coordination sketch is chosen, label it as such.
 
+Before drafting, declare the requested endpoint, expected artifact/content and
+unchanged neighbors. Check its feasibility using the companion drawing skill's
+completion/blocker protocol: source protection, actual tools/permissions,
+required input and consequential decisions. An additive note is not a substitute
+for requested removal/replacement. Do not start a misleading candidate merely
+to demonstrate activity; do not prematurely refuse supported work.
+
 Inspect source content, not only filename: a `.crdownload` might be a completed
 PDF, or an incomplete download. Require successful parsing before use.
 Keep authoritative source bytes immutable. Record sheet/detail identity, page

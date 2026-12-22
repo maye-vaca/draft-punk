@@ -1,5 +1,11 @@
 # Format and capability routing
 
+Use [completion and exact blockers](completion-and-blockers.md) before selecting
+a route. Check the actual requested change, not only the input extension.
+The table describes this bundle, not every possible authorized workflow.
+An unavailable adapter is not proof that a change is impossible in principle.
+Do not silently substitute additive markup for required source replacement.
+
 | Input | Supported next step | Boundary |
 |---|---|---|
 | Vector/mixed PDF | Inspect page geometry/fonts/text/images; additive scoped markup and exact protected-pixel checks. | PDF paths are not semantic wall/fixture objects. |
@@ -23,3 +29,26 @@ content and uncommon features may raise explicit parser errors.
 
 Native Revit and SketchUp are not prerequisites for this skill. No MCP server,
 cloud renderer, fonts or other integration is installed by this bundle.
+
+## Requested native families or scripts
+
+Clarify `.rft` (family template) versus `.rfa` (family), target Revit version and
+intended scope before choosing a route. Check actual local/host capabilities
+before declaring native execution unavailable. Renaming a mesh, delivering a
+mock or supplying source scripts does not produce a verified native family.
+Offer feasible alternatives without presenting them as equivalent deliverables.
+Honor the user's latest explicit choice: a later request for scripts supersedes
+an earlier script decline, but does not authorize unrelated execution.
+
+For explicitly requested user-run scripts, state the actual execution host,
+engine, version and template prerequisites. A script intended for Dynamo
+CPython3 inside full Revit is not terminal Python or a Revit LT workflow.
+Have the user supply an appropriate installed template; do not invent a
+universal template path. Use deliberate execution gating, a new empty output
+location, no overwrites and explicit partial-batch errors, transaction rollback
+and document cleanup. Convert declared source units through the native API,
+not display-unit assumptions. Fixed-size geometry with descriptive parameters
+is not a dimensionally parametric family. Syntax/mock checks are not actual
+Revit execution, reopening or native RFA validation; report each separately.
+This is guidance for an independently available authorized route, not a bundled
+Revit integration or a new Draft-punk CAD runtime.
